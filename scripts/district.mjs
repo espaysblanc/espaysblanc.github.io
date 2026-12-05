@@ -13,7 +13,7 @@ const KEEP_DAYS = 70; // résultats gardés sur le site (le reste reste dans les
 async function get(path) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(BASE + path, { headers: { 'user-agent': 'Mozilla/5.0 (site ES Pays Blanc; mise a jour des scores)', 'accept-language': 'fr-FR' } });
+      const r = await fetch(BASE + path, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'accept-language': 'fr-FR,fr;q=0.9,en;q=0.8', 'referer': 'https://epreuves.fff.fr/' } });
       if (r.ok) return await r.text();
       console.warn(path, r.status);
     } catch (e) { console.warn(path, e.message); }
