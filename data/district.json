@@ -1,0 +1,1077 @@
+{
+ "updated": "2026-12-05T18:57:41.922Z",
+ "source": "District de Loire-Atlantique (epreuves.fff.fr)",
+ "VEN": {
+  "gv": [
+   "Stade Gaby Vallot",
+   "Rue Julien Jaunais, 44420 La Turballe",
+   "Synthétique · tribune · 4 vestiaires"
+  ],
+  "ja": [
+   "Stade Joseph Anceaux",
+   "Route de Mesquer, 44420 Piriac-sur-Mer",
+   "Pelouse naturelle"
+  ],
+  "jm2": [
+   "Stade Jean Ménager 2",
+   "Avenue des Sports, 44350 Guérande",
+   "Terrain 2"
+  ],
+  "jm1": [
+   "Stade Jean Ménager 1",
+   "5 avenue des Sports, 44350 Guérande",
+   "Pelouse naturelle"
+  ],
+  "vin": [
+   "Complexe sportif La Vinière 2",
+   "La Vinière, 44410 Saint-Lyphard",
+   "Synthétique"
+  ],
+  "fm": [
+   "Stade Félix Monville",
+   "22 boulevard Pierre de Coubertin, 44510 Le Pouliguen",
+   "Pelouse naturelle"
+  ],
+  "jv": [
+   "Stade Jean Vincent 3",
+   "Avenue des Sports, 44250 Saint-Brevin-les-Pins",
+   "Synthétique"
+  ],
+  "lb": [
+   "Stade Louis Brétécher",
+   "Avenue des Sports, 44410 Herbignac",
+   "Synthétique"
+  ],
+  "pin": [
+   "Stade du Pinson 1 – St Guillaume",
+   "16 rue du Pinson, 44160 Pontchâteau",
+   "Pelouse naturelle"
+  ],
+  "idp": [
+   "Stade de l’Île de la Pierre 1",
+   "19 rue Jules Ferry, 44117 Saint-André-des-Eaux",
+   "Pelouse naturelle"
+  ],
+  "isl": [
+   "Complexe sportif des Isles 2",
+   "Chaussée de Bais, 44720 Saint-Joachim",
+   "Pelouse naturelle"
+  ],
+  "lan": [
+   "Complexe sportif du Landas 2",
+   "33 route de Saint-Roch, 44160 Pontchâteau",
+   "Synthétique"
+  ],
+  "est": [
+   "Stade de l’Estuaire André Foucher",
+   "6 rue de la Mairie, 44560 Corsept",
+   "Synthétique"
+  ],
+  "cl": [
+   "Stade Célestin Lalande 1",
+   "Avenue Flaubert, 44380 Pornichet",
+   "Synthétique"
+  ],
+  "em": [
+   "Stade Éloi Ménélec 2",
+   "Route du Lac, 44260 Savenay",
+   "Synthétique"
+  ],
+  "rm": [
+   "Stade Roger Mabit 1",
+   "6 rue de la Forêt, 44880 Sautron",
+   "Plateau football d’animation"
+  ],
+  "rg": [
+   "Complexe sportif René Gaudin",
+   "Boulevard François Blancho, 44220 Couëron",
+   "Plateau football d’animation"
+  ],
+  "bl": [
+   "Stade des Basses Landes n°3",
+   "6 chemin de la Justice, 44100 Nantes",
+   "Plateau football d’animation"
+  ],
+  "rp": [
+   "Complexe sportif Roger Picaud 2 (La Cholière)",
+   "108 avenue Claude-Antoine Peccot, 44700 Orvault",
+   "Plateau football d’animation"
+  ],
+  "prof": [
+   "Stade de la Profondine 1",
+   "31 rue des Gripots, 44230 Saint-Sébastien-sur-Loire",
+   "Plateau football d’animation"
+  ],
+  "ll": [
+   "Parc des sports Léo Lagrange n°2",
+   "Avenue François Mitterrand, 44600 Saint-Nazaire",
+   "Plateau football d’animation"
+  ],
+  "roche": [
+   "Stade de la Roche (Malakoff)",
+   "Rue de la Révolution des Œillets, 44000 Nantes",
+   "Plateau football d’animation"
+  ],
+  "gvp": [
+   "Stade Gaby Vallot",
+   "Rue Julien Jaunais, 44420 La Turballe",
+   "Plateau football d’animation · à domicile"
+  ]
+ },
+ "PL": [
+  [
+   "p1",
+   "u10",
+   "Sam. 7 nov.",
+   "10h30",
+   "gvp",
+   "JSC Bellevue Nantes 3, Orvault RC, Sporting Club de Nantes 2",
+   true,
+   "2026-11-07T10:30:00+01:00"
+  ],
+  [
+   "p2",
+   "u11",
+   "Sam. 7 nov.",
+   "11h00",
+   "rm",
+   "AS Sautronnaise, St Nazaire Atlantique Football 2, Sympho Foot Treillières",
+   true,
+   "2026-11-07T11:00:00+01:00"
+  ],
+  [
+   "p3",
+   "u11",
+   "Sam. 14 nov.",
+   "09h30",
+   "rg",
+   "Couëron Chabossière FC, AS Sautronnaise, ES Vigneux de Bretagne",
+   true,
+   "2026-11-14T09:30:00+01:00"
+  ],
+  [
+   "p4",
+   "u10",
+   "Sam. 14 nov.",
+   "10h30",
+   "bl",
+   "CCS Nantes St Félix, Orvault RC, Savenay Malville Prinquiau FC",
+   true,
+   "2026-11-14T10:30:00+01:00"
+  ],
+  [
+   "p5",
+   "u10",
+   "Sam. 21 nov.",
+   "10h15",
+   "rp",
+   "Orvault RC, Couëron Chabossière FC 2, Saint-Sébastien FC 2",
+   true,
+   "2026-11-21T10:15:00+01:00"
+  ],
+  [
+   "p6",
+   "u11",
+   "Sam. 21 nov.",
+   "10h30",
+   "gvp",
+   "AS Sautronnaise, ES de Pornichet, Orvault RC",
+   true,
+   "2026-11-21T10:30:00+01:00"
+  ],
+  [
+   "p7",
+   "u10",
+   "Sam. 28 nov.",
+   "09h15",
+   "prof",
+   "Saint-Sébastien FC 2, Savenay Malville Prinquiau FC, Sporting Club de Nantes 2",
+   true,
+   "2026-11-28T09:15:00+01:00"
+  ],
+  [
+   "p8",
+   "u11",
+   "Sam. 28 nov.",
+   "10h30",
+   "ll",
+   "St Nazaire Atlantique Football 2, Couëron Chabossière FC, ES de Pornichet",
+   true,
+   "2026-11-28T10:30:00+01:00"
+  ],
+  [
+   "p9",
+   "u10",
+   "Sam. 5 déc.",
+   "10h30",
+   "gvp",
+   "JSC Bellevue Nantes 3, Orvault RC, Sporting Club de Nantes 2",
+   true,
+   "2026-12-05T10:30:00+01:00"
+  ],
+  [
+   "p10",
+   "u11",
+   "Sam. 5 déc.",
+   "10h45",
+   "rm",
+   "AS Sautronnaise, St Nazaire Atlantique Football 2, Sympho Foot Treillières",
+   true,
+   "2026-12-05T10:45:00+01:00"
+  ],
+  [
+   "p11",
+   "u10",
+   "Sam. 12 déc.",
+   "10h30",
+   "roche",
+   "Sporting Club de Nantes 2, CCS Nantes St Félix, Couëron Chabossière FC 2",
+   false,
+   "2026-12-12T10:30:00+01:00"
+  ],
+  [
+   "p12",
+   "u11",
+   "Sam. 12 déc.",
+   "10h30",
+   "ll",
+   "St Nazaire Atlantique Football 2, ES Vigneux de Bretagne, Orvault RC",
+   false,
+   "2026-12-12T10:30:00+01:00"
+  ]
+ ],
+ "MD": [
+  [
+   "n1",
+   "u12",
+   "Sam. 5 déc.",
+   "12h45",
+   "Challenge",
+   "Challenge U12 · Tour 2",
+   "St Aubin Guérande",
+   "ESPB",
+   null,
+   "U",
+   "jm2",
+   "",
+   "",
+   "2026-12-05T12:45:00+01:00",
+   ""
+  ],
+  [
+   "n4",
+   "b",
+   "Dim. 6 déc.",
+   "12h00",
+   "Challenge",
+   "Challenge du District Albert Charneau · Tour 3",
+   "ESPB 2",
+   "Pontchâteau St Guill 2",
+   null,
+   "U",
+   "gv",
+   "",
+   "",
+   "2026-12-06T12:00:00+01:00",
+   ""
+  ],
+  [
+   "n5",
+   "b",
+   "Dim. 6 déc.",
+   "12h30",
+   "D4",
+   "Départemental 4 · Journée 9",
+   "ESPB 2",
+   "Montoir CS 2",
+   null,
+   "R",
+   "gv",
+   "",
+   "",
+   "2026-12-06T12:30:00+01:00",
+   ""
+  ],
+  [
+   "n6",
+   "a",
+   "Dim. 6 déc.",
+   "15h00",
+   "D3",
+   "Départemental 3 · Journée 9 · 1er contre 2e",
+   "ESPB",
+   "St Joachim St Malo F 2",
+   null,
+   "U",
+   "gv",
+   "",
+   "",
+   "2026-12-06T15:00:00+01:00",
+   ""
+  ],
+  [
+   "n7",
+   "u12",
+   "Sam. 12 déc.",
+   "14h00",
+   "D1",
+   "Départemental 1 U12 · Journée 4",
+   "ESPB",
+   "Pornic Foot",
+   null,
+   "U",
+   "gv",
+   "",
+   "",
+   "2026-12-12T14:00:00+01:00",
+   ""
+  ],
+  [
+   "n8",
+   "u18",
+   "Sam. 12 déc.",
+   "15h00",
+   "D2",
+   "Départemental 2 U18 · Journée 3",
+   "ESPB",
+   "Fay Bouvron FC",
+   null,
+   "U",
+   "gv",
+   "",
+   "",
+   "2026-12-12T15:00:00+01:00",
+   ""
+  ],
+  [
+   "n9",
+   "a",
+   "Dim. 13 déc.",
+   "15h00",
+   "D3",
+   "Départemental 3 · Journée 10",
+   "St Lyphard Amicale 2",
+   "ESPB",
+   null,
+   "U",
+   "vin",
+   "",
+   "",
+   "2026-12-13T15:00:00+01:00",
+   ""
+  ],
+  [
+   "n10",
+   "b",
+   "Dim. 13 déc.",
+   "15h00",
+   "D4",
+   "Départemental 4 · Journée 10",
+   "Baule Pouliguen US 4",
+   "ESPB 2",
+   null,
+   "U",
+   "fm",
+   "",
+   "",
+   "2026-12-13T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r0a",
+   "u18",
+   "Sam. 5 déc.",
+   "15h00",
+   "D2",
+   "Départemental 2 U18 · Journée 5",
+   "ESPB",
+   "La Bernerie OCA",
+   "3 – 3",
+   "N",
+   "gv",
+   "35|C|E|MATHIS P.>JULES S.;40|C|A|LEO R.>LILIAN M.;40|C|A|LEO M.>PAUL D.;51|J|E|AXEL V.;55|C|A|JORIS R.>NATHAN P.;61|J|A|NOAH G.;70|J|E|LIAM M.;71|J|A|PEYO L.;81|R|A|PEYO L.;85|R|A|LEO M.",
+   "",
+   "2026-12-05T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r0b",
+   "u15",
+   "Sam. 5 déc.",
+   "14h00",
+   "D3",
+   "Départemental 3 U15 · Journée 5",
+   "GJ St Lyphard FCCM 2",
+   "ESPB",
+   "2 – 2",
+   "N",
+   "vin",
+   "25|C|E|SACHA V.>LOUIS B.;40|C|A|TOM B.>ILANN R.;40|C|A|JULIAN E.>CLEMENT L.;40|C|A|MARIUS J.>JULES C.;45|C|E|SAMUEL F.>NOLANN A.;65|C|E|GABIN L.>KILIAN O.",
+   "",
+   "2026-12-05T14:00:00+01:00",
+   ""
+  ],
+  [
+   "r1",
+   "a",
+   "Dim. 29 nov.",
+   "15h00",
+   "D3",
+   "Départemental 3 · Journée 8",
+   "St Brevin AC 2",
+   "ESPB",
+   "0 – 3",
+   "V",
+   "jv",
+   "15|B|E|ARNAUD G.;20|C|A|RAPHAEL B.>ANTOINE R.;25|C|E|MEVEN B.>MATT J.;32|C|E|JONATHAN B.>QUENTIN A.;34|B|E|SANDRO JOAO S.;40|B|E|OMAR C.;54|J|A|GATIEN B.;60|C|A|KARIM B.>MATHIS B.;61|J|E|THIBAUT T.;63|C|A|BENOIT J.>ASTRID M.;79|J|E|SANDRO JOAO S.;88|J|A|ANAS T.",
+   "Sébastien Olivier",
+   "2026-11-29T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r2",
+   "b",
+   "Dim. 29 nov.",
+   "12h30",
+   "D4",
+   "Départemental 4 · Journée 8",
+   "Herbignac St Cyr 3",
+   "ESPB 2",
+   "1 – 5",
+   "V",
+   "lb",
+   "15|C|A|FERENC T.>ANONYME;15|C|A|ZACHARY N.>HUGO A.;23|C|E|ENZO F.>NICOLAS M.;40|C|E|ALIX C.>OWEN R.;60|C|E|SASHA N.>DORIAN G.",
+   "",
+   "2026-11-29T12:30:00+01:00",
+   ""
+  ],
+  [
+   "r3",
+   "u18",
+   "Dim. 29 nov.",
+   "10h30",
+   "D2",
+   "Départemental 2 U18 · Journée 4",
+   "Pontchâteau St Guill",
+   "ESPB",
+   "4 – 0",
+   "D",
+   "pin",
+   "18|B|A|ARIEL M.;29|C|A|LEVI B.>ARTHUR B.;29|C|A|AWEN C.>HUGO B.;30|C|A|LUCAS T.>LORIS B.;37|B|A|AXEL V.;38|B|A|LOUEN D.;70|J|E|LENNY L.;85|B|A|ARIEL M.",
+   "Morgan Makembe Thauvin",
+   "2026-11-29T10:30:00+01:00",
+   ""
+  ],
+  [
+   "r4",
+   "u15",
+   "Sam. 28 nov.",
+   "15h00",
+   "D3",
+   "Départemental 3 U15 · Journée 4",
+   "ESPB",
+   "St Marc sur Mer Foot 2",
+   "4 – 0",
+   "V",
+   "gv",
+   "41|C|A|TAYRON M.>GABRIEL J.",
+   "",
+   "2026-11-28T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r5",
+   "u12",
+   "Sam. 28 nov.",
+   "14h00",
+   "D1",
+   "Départemental 1 U12 · Journée 3",
+   "ESPB",
+   "Sucé sur Erdre JGE 2",
+   "1 – 3",
+   "D",
+   "ja",
+   "20|C|A|BAPTISTE S.>LIAM M.;20|C|A|ALEXANDRE P.>LENNY B.;35|C|E|ARTHUR S.>AELOU L.;35|C|E|TIMEO L.>GAEL R.",
+   "",
+   "2026-11-28T14:00:00+01:00",
+   ""
+  ],
+  [
+   "r6",
+   "a",
+   "Dim. 22 nov.",
+   "15h00",
+   "Coupe",
+   "Coupe du District Albert Bauvineau · Tour 4 · tirs au but 4-1",
+   "St André des Eaux 2",
+   "ESPB",
+   "1 – 1",
+   "D",
+   "idp",
+   "5|J|E|MALUENNE C.;21|B|E|MATT J.;27|C|E|OWEN R.>MATT J.;28|B|A|GUILLAUME L.;32|J|A|THIBAUD L.;38|C|A|JEREMIE L.>MATYS D.;38|C|A|AXEL M.>JAMES B.;38|C|A|JULIAN C.>ANTOINE B.;45|J|A|NOA M.;55|J|E|THEO D.;70|C|E|MEVEN B.>MATTEO T.;75|C|E|NICOLAS M.>THEO D.;77|W|E|FRANCK C.",
+   "Rafik Merniz",
+   "2026-11-22T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r7",
+   "u15",
+   "Sam. 21 nov.",
+   "15h00",
+   "D3",
+   "Départemental 3 U15 · Journée 3",
+   "St Joachim St Malo F",
+   "ESPB",
+   "1 – 2",
+   "V",
+   "isl",
+   "36|C|A|ENAEL A.>YOVAN C.;42|C|E|NOHAM A.>KILIAN O.;46|C|A|LEO L.>NOAH A.;56|C|A|TIMEO F.>SAUL V.;62|C|E|NOHAM A.>IBRAHIMA S.;79|J|E|KILIAN O.",
+   "",
+   "2026-11-21T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r8",
+   "u12",
+   "Sam. 21 nov.",
+   "12h00",
+   "D1",
+   "Départemental 1 U12 · Journée 2",
+   "Pontchâteau AOS",
+   "ESPB",
+   "10 – 1",
+   "D",
+   "lan",
+   "25|C|E|AELOU L.>PAOLO P.",
+   "",
+   "2026-11-21T12:00:00+01:00",
+   ""
+  ],
+  [
+   "r9",
+   "a",
+   "Dim. 15 nov.",
+   "15h00",
+   "D3",
+   "Départemental 3 · Journée 7",
+   "ESPB",
+   "St Marc sur Mer Foot 3",
+   "2 – 1",
+   "V",
+   "gv",
+   "15|C|E|MATTEO T.>CLEMENT P.;34|B|E|THEO D.;39|C|E|ALAN H.>THEO D.;57|C|A|LUCAS H.>LASSINA B.;60|B|E|THEO D.;64|C|E|GUILLAUME L.>SANDRO JOAO S.;67|C|A|WISSEM K.>ANONYME;68|C|A|HELMAND M.>ALEXANDRE M.;78|B|A|BIBIANO M.",
+   "Thomas Candre",
+   "2026-11-15T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r10",
+   "b",
+   "Dim. 15 nov.",
+   "12h30",
+   "D4",
+   "Départemental 4 · Journée 7",
+   "ESPB 2",
+   "St André des Eaux 4",
+   "3 – 0",
+   "V",
+   "gv",
+   "22|C|E|NICOLAS M.>THIBAULT D.;22|C|E|ALLAN G.>NICOLAS J.;22|C|E|BENOIT D.>SEBASTIEN B.;33|C|A|LENY B.>CLEMENT G.;33|C|A|TIMEO B.>LEO PAUL G.;33|C|A|BAPTISTE G.>NATHAN V.",
+   "",
+   "2026-11-15T12:30:00+01:00",
+   ""
+  ],
+  [
+   "r11",
+   "u18",
+   "Sam. 14 nov.",
+   "17h00",
+   "D2",
+   "Départemental 2 U18 · Journée 2",
+   "Paimboeuf Estuaire",
+   "ESPB",
+   "1 – 2",
+   "V",
+   "est",
+   "15|C|E|THOMAS L.>MATHIS P.;40|C|A|NAEL P.>SIMEO P.;45|C|E|RAFAEL M.>ISAAC L.;45|C|E|THOMAS L.>TRISTAN D.;45|C|A|MARIUS C.>SIMEO P.;45|C|A|EVAN F.>MACEO M.;54|B|A|MACEO M.;54|J|E|TYMEO J.;57|J|E|AXEL V.;75|B|E|AXEL V.;80|B|E|BASILE R.;80|J|A|MARIUS C.;80|W|A|ENZO L.;90|J|E|LIAM M.;90|W|E|TYMEO J.;90|R|E|TYMEO J.",
+   "Killian Senand",
+   "2026-11-14T17:00:00+01:00",
+   ""
+  ],
+  [
+   "r12",
+   "u15",
+   "Sam. 14 nov.",
+   "16h30",
+   "D3",
+   "Départemental 3 U15 · Journée 2",
+   "ESPB",
+   "Camoël Presqu’île FC",
+   "10 – 0",
+   "V",
+   "gv",
+   "13|B|E|GABIN L.;15|B|E|TITOUAN R.;21|B|E|GABIN L.;23|C|E|SAMUEL F.>NOHAM A.;24|B|E|GABIN L.;27|C|E|SACHA V.>IBRAHIMA S.;33|B|E|KILIAN O.;34|B|E|TITOUAN R.;40|C|A|MARTIN V.>ANTONIN M.;40|C|A|ALEXIS V.>BASTIEN R.;51|B|E|IBRAHIMA S.;58|B|E|IBRAHIMA S.;60|B|E|GABRIEL L.;64|B|E|GABIN L.",
+   "Mathéo Jodas Angelo",
+   "2026-11-14T16:30:00+01:00",
+   ""
+  ],
+  [
+   "r13",
+   "u12",
+   "Sam. 14 nov.",
+   "14h00",
+   "D1",
+   "Départemental 1 U12 · Journée 1",
+   "ESPB",
+   "Guérande St Aubin",
+   "2 – 4",
+   "D",
+   "gv",
+   "25|C|A|MYLAN T.>ERWANN C.;45|C|A|CARL D.>TINO H.",
+   "",
+   "2026-11-14T14:00:00+01:00",
+   ""
+  ],
+  [
+   "r14",
+   "a",
+   "Dim. 8 nov.",
+   "12h30",
+   "D3",
+   "Départemental 3 · Journée 6",
+   "Pornichet ES 3",
+   "ESPB",
+   "0 – 3",
+   "V",
+   "cl",
+   "8|B|E|SANDRO JOAO S.;30|C|A|VINCENT L.>DIDIER F.;35|C|E|QUENTIN A.>MATTEO T.;35|C|E|ANTHONIN L.>CLEMENT P.;45|B|E|SANDRO JOAO S.;51|C|A|ADRIEN L.>HUGO M.;53|J|E|OMAR C.;57|C|A|RIYAN B.>FRANCOIS F.;73|C|E|AXEL V.>JONATHAN B.;90|B|E|OMAR C.",
+   "Patrick Dupas",
+   "2026-11-08T12:30:00+01:00",
+   ""
+  ],
+  [
+   "r15",
+   "b",
+   "Dim. 8 nov.",
+   "15h00",
+   "D4",
+   "Départemental 4 · Journée 6",
+   "Guérande St Aubin 3",
+   "ESPB 2",
+   "0 – 2",
+   "V",
+   "jm1",
+   "",
+   "",
+   "2026-11-08T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r16",
+   "u15",
+   "Sam. 7 nov.",
+   "15h00",
+   "D3",
+   "Départemental 3 U15 · Journée 1",
+   "ESPB",
+   "St Nazaire Immaculée 2",
+   "8 – 1",
+   "V",
+   "gv",
+   "",
+   "",
+   "2026-11-07T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r17",
+   "u18",
+   "Sam. 7 nov.",
+   "16h00",
+   "D2",
+   "Départemental 2 U18 · Journée 1",
+   "Savenay Malville PFC",
+   "ESPB",
+   "3 – 2",
+   "D",
+   "em",
+   "12|C|E|BASILE R.>MATHIS P.;15|B|A|MAXENCE B.;32|J|E|LIAM M.;35|C|A|ILIANO R.>ERWAN C.;37|C|A|NOLANN B.>MANEC H C.;40|B|A|VICTOR M.;45|B|E|BASILE R.;50|J|A|GABIN B.;55|B|E|LENNY L.;80|B|A|DANISA S.",
+   "Alban Souquet",
+   "2026-11-07T16:00:00+01:00",
+   ""
+  ],
+  [
+   "r18",
+   "a",
+   "Dim. 1 nov.",
+   "15h00",
+   "D3",
+   "Départemental 3 · Journée 5",
+   "ESPB",
+   "Camoël Presqu’île FC",
+   "5 – 1",
+   "V",
+   "gv",
+   "15|B|E|SANDRO JOAO S.;17|B|A|LOAN G.;31|C|E|OMAR C.>CLEMENT P.;31|C|E|EMMANUEL C.>THIBAUT T.;31|C|A|AXEL B.>MAXIME B.;42|C|A|LUCA R.>MAEL A.;45|B|E|THOMAS J.;46|C|A|JULIEN L.>ADRIEN M.;47|C|E|THEO D.>SANDRO JOAO S.;75|B|E|ANTHONIN L.;80|J|A|JULES D.;86|B|E|OMAR C.;90|B|E|OMAR C.",
+   "Stéphane Denoux",
+   "2026-11-01T15:00:00+01:00",
+   ""
+  ],
+  [
+   "r19",
+   "b",
+   "Dim. 1 nov.",
+   "12h30",
+   "D4",
+   "Départemental 4 · Journée 5",
+   "ESPB 2",
+   "St Nazaire Immaculée",
+   "5 – 1",
+   "V",
+   "gv",
+   "",
+   "",
+   "2026-11-01T12:30:00+01:00",
+   ""
+  ]
+ ],
+ "T": {
+  "a": [
+   "Seniors – ESPB",
+   "Départemental 3 · après 7 journées",
+   "PIRIAC ES PAYS BLANC|18|7|6|0|1|19|9|10;ST JOACHIM ST MALO F 2|15|7|4|3|0|16|8|8;CAMOEL PRESQU’ILE FC|12|7|3|3|1|17|12|5;LE CROISIC BATZ FCCS|11|7|3|2|2|13|14|-1;ST ANDRE DES EAUX 3|10|7|3|1|3|23|12|11;BAULE POULIGUEN US 3|10|7|3|1|3|15|12|3;GUERANDE MADELEINE 3|10|7|3|1|3|11|19|-8;ST NAZAIRE UMP|9|7|2|3|2|11|8|3;ST MARC SUR MER FOOT 3|8|7|2|2|3|18|16|2;PORNICHET ES 3|7|7|2|1|4|11|19|-8;ST BREVIN AC 2|4|7|1|2|4|8|17|-9;ST LYPHARD AMICALE 2|1|7|0|1|6|9|25|-16"
+  ],
+  "b": [
+   "Seniors – ESPB 2",
+   "Départemental 4 · après 7 journées",
+   "PIRIAC ES PAYS BLANC 2|19|7|6|1|0|24|3|21;ST NAZAIRE UMP 2|17|7|5|2|0|19|9|10;DONGES FC 2|16|7|5|1|1|39|9|30;MONTOIR CS 2|14|7|4|2|1|25|11|14;ST NAZAIRE IMMACULEE|12|7|4|0|3|23|14|9;CAMOEL PRESQU’ILE FC 2|10|6|3|1|2|11|8|3;BAULE POULIGUEN US 4|8|7|2|2|3|17|15|2;GUERANDE ST AUBIN 3|8|7|2|2|3|14|21|-7;ST ANDRE DES EAUX 4|5|7|1|2|4|9|19|-10;HERBIGNAC ST CYR 3|4|7|1|1|5|8|30|-22;ST JOACHIM ST MALO F 3|3|7|1|0|6|9|40|-31;ST LYPHARD AMICALE 3|0|6|0|0|6|7|26|-19"
+  ],
+  "u18": [
+   "U18",
+   "Départemental 2 · phase 2",
+   "SAVENAY MALVILLE PFC|10|4|3|1|0|11|7|4;FAY BOUVRON FC|9|3|3|0|0|11|1|10;LA BERNERIE OCA|7|4|2|1|1|8|8|0;PONTCHATEAU ST GUILL|3|4|1|0|3|5|8|-3;PIRIAC ES PAYS BLANC|3|3|1|0|2|4|8|-4;PAIMBOEUF ESTUAIRE|0|4|0|0|4|5|12|-7"
+  ],
+  "u15": [
+   "U15",
+   "Départemental 3 · phase 2",
+   "PIRIAC ES PAYS BLANC|12|4|4|0|0|24|2|22;ST JOACHIM ST MALO F|9|4|3|0|1|14|2|12;GJ ST LYPHARD FCCM 2|7|4|2|1|1|11|12|-1;CAMOEL PRESQU’ILE FC|4|4|1|1|2|6|18|-12;ST MARC SUR MER FOOT 2|0|3|0|0|3|4|10|-6;ST NAZAIRE IMMACULEE 2|0|3|0|0|3|4|19|-15"
+  ],
+  "u12": [
+   "U12",
+   "Départemental 1 · phase 2",
+   "SUCE SUR ERDRE JGE 2|9|3|3|0|0|19|5|14;US VITAL FROSSAY|9|3|3|0|0|18|4|14;TREILLIERES SYMPHO F|7|3|2|1|0|16|8|8;PORNIC FOOT|4|3|1|1|1|14|12|2;GUERANDE ST AUBIN|3|3|1|0|2|4|12|-8;PONTCHATEAU AOS|3|3|1|0|2|12|22|-10;NANTES DON BOSCO|0|3|0|0|3|8|15|-7;PIRIAC ES PAYS BLANC|0|3|0|0|3|4|17|-13"
+  ]
+ },
+ "SEN": [
+  [
+   "Omar Chamkhi",
+   9,
+   "D3 : 5 · Coupe de France : 1 · Coupe du District : 3",
+   "ESPB"
+  ],
+  [
+   "Sébastien Bolzec",
+   8,
+   "D4 : 8",
+   "ESPB 2"
+  ],
+  [
+   "Sandro Silva",
+   7,
+   "D3 : 5 · Coupe du District : 2",
+   "ESPB"
+  ],
+  [
+   "Théo Dumas",
+   5,
+   "D3 : 3 · Coupe du District : 2",
+   "ESPB"
+  ],
+  [
+   "Thomas Jumeaux",
+   4,
+   "D3 : 1 · Coupe du District : 3",
+   "ESPB"
+  ],
+  [
+   "Dorian Guyot",
+   4,
+   "D4 : 4",
+   "ESPB 2"
+  ],
+  [
+   "Arnaud Guillouche",
+   3,
+   "D3 : 2 · Coupe du District : 1",
+   "ESPB"
+  ],
+  [
+   "Anthonin Le Bohec",
+   3,
+   "D3 : 1 · Coupe Pays de la Loire : 1 · Coupe du District : 1",
+   "ESPB"
+  ],
+  [
+   "Clément Pean",
+   3,
+   "D3 : 1 · Coupe du District : 2",
+   "ESPB"
+  ],
+  [
+   "Matt Juchs",
+   3,
+   "D4 : 2 · Coupe du District : 1",
+   "ESPB 2"
+  ],
+  [
+   "Jonathan Bouyre",
+   2,
+   "Coupe de France : 1 · Coupe du District : 1",
+   "ESPB"
+  ],
+  [
+   "Emmanuel Coudrais",
+   2,
+   "Coupe du District : 2",
+   "ESPB"
+  ],
+  [
+   "Nicolas Macherez",
+   2,
+   "D4 : 2",
+   "ESPB 2"
+  ],
+  [
+   "Meddy Robert",
+   2,
+   "D4 : 1 · Coupe du District : 1",
+   "ESPB 2"
+  ],
+  [
+   "Maluenne Cadiet",
+   2,
+   "D4 : 1 · Challenge du District : 1",
+   "ESPB 2"
+  ],
+  [
+   "Olivier Catroux",
+   2,
+   "D4 : 1 · Challenge du District : 1",
+   "ESPB 2"
+  ],
+  [
+   "Wilson Juliard",
+   2,
+   "D4 : 1 · Challenge du District : 1",
+   "ESPB 2"
+  ],
+  [
+   "Alan Hebel",
+   1,
+   "Coupe du District : 1",
+   "ESPB"
+  ],
+  [
+   "Méven Bouilland",
+   1,
+   "Coupe du District : 1",
+   "ESPB"
+  ],
+  [
+   "Guillaume Lethiec",
+   1,
+   "D4 : 1",
+   "ESPB 2"
+  ],
+  [
+   "Mathis Proust",
+   1,
+   "D4 : 1",
+   "ESPB 2"
+  ],
+  [
+   "Owen Rosse",
+   1,
+   "D4 : 1",
+   "ESPB 2"
+  ]
+ ],
+ "SM": [
+  [
+   "ESPB",
+   "23 août",
+   "Coupe de France",
+   "St Nazaire UMP 0 – 1 ESPB",
+   "Omar Chamkhi",
+   "2026-08-23T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "30 août",
+   "Coupe de France",
+   "ESPB 1 – 4 St Marc sur Mer Foot",
+   "Jonathan Bouyre",
+   "2026-08-30T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "20 sept.",
+   "D3",
+   "St André des Eaux 3 1 – 2 ESPB",
+   "Clément Pean;Sandro Silva",
+   "2026-09-20T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "20 sept.",
+   "D4",
+   "Camoël Presqu’île FC 2 0 – 0 ESPB 2",
+   "",
+   "2026-09-20T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "27 sept.",
+   "Coupe du District",
+   "ESPB 2 1 – 3 St André des Eaux 3",
+   "Meddy Robert",
+   "2026-09-27T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "27 sept.",
+   "Coupe des Pays de la Loire",
+   "ESPB 1 – 3 Paimboeuf Estuaire",
+   "Anthonin Le Bohec",
+   "2026-09-27T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "4 oct.",
+   "D3",
+   "ESPB 1 – 4 Le Croisic Batz FCCS",
+   "Théo Dumas",
+   "2026-10-04T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "4 oct.",
+   "D4",
+   "ESPB 2 6 – 0 St Joachim St Malo F 3",
+   "",
+   "2026-10-04T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "11 oct.",
+   "Coupe du District",
+   "Missillac FC 2 0 – 11 ESPB",
+   "Thomas Jumeaux;Alan Hebel;Théo Dumas;Théo Dumas;Emmanuel Coudrais;Thomas Jumeaux;Méven Bouilland;Arnaud Guillouche;Thomas Jumeaux;Théo Dumas;Clément Pean",
+   "2026-10-11T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "11 oct.",
+   "Challenge du District",
+   "Camoël Presqu’île FC 3 0 – 3 ESPB 2",
+   "",
+   "2026-10-11T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "18 oct.",
+   "D3",
+   "Baule Pouliguen US 3 2 – 3 ESPB",
+   "",
+   "2026-10-18T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "18 oct.",
+   "D4",
+   "St Lyphard Amicale 3 1 – 3 ESPB 2",
+   "Sébastien Bolzec;Sébastien Bolzec;Mathis Proust",
+   "2026-10-18T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "25 oct.",
+   "Coupe du District",
+   "ESPB 8 – 2 Savenay Malville PFC 3",
+   "Jonathan Bouyre;Omar Chamkhi;Sandro Silva;Emmanuel Coudrais;Jonathan Bouyre;Sandro Silva;Omar Chamkhi;Anthonin Le Bohec",
+   "2026-10-25T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "1 nov.",
+   "D3",
+   "ESPB 5 – 1 Camoël Presqu’île FC",
+   "Sandro Silva;Thomas Jumeaux;Anthonin Le Bohec;Omar Chamkhi;Omar Chamkhi",
+   "2026-11-01T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "1 nov.",
+   "D4",
+   "ESPB 2 5 – 1 St Nazaire Immaculée",
+   "",
+   "2026-11-01T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "8 nov.",
+   "D3",
+   "Pornichet ES 3 0 – 3 ESPB",
+   "Sandro Silva;Sandro Silva;Omar Chamkhi",
+   "2026-11-08T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "8 nov.",
+   "D4",
+   "Guérande St Aubin 3 0 – 2 ESPB 2",
+   "",
+   "2026-11-08T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "15 nov.",
+   "D3",
+   "ESPB 2 – 1 St Marc sur Mer Foot 3",
+   "Théo Dumas;Théo Dumas",
+   "2026-11-15T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "15 nov.",
+   "D4",
+   "ESPB 2 3 – 0 St André des Eaux 4",
+   "",
+   "2026-11-15T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "22 nov.",
+   "Coupe du District",
+   "St André des Eaux 2 1 – 1 ESPB (tab 4-1)",
+   "Matt Juchs",
+   "2026-11-22T15:00:00+01:00"
+  ],
+  [
+   "ESPB",
+   "29 nov.",
+   "D3",
+   "St Brevin AC 2 0 – 3 ESPB",
+   "Arnaud Guillouche;Sandro Silva;Omar Chamkhi",
+   "2026-11-29T15:00:00+01:00"
+  ],
+  [
+   "ESPB 2",
+   "29 nov.",
+   "D4",
+   "Herbignac St Cyr 3 1 – 5 ESPB 2",
+   "",
+   "2026-11-29T15:00:00+01:00"
+  ]
+ ]
+}
