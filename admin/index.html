@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espace club – ES Pays Blanc</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+/* VOICE: le vestiaire numérique du club, sobre et rassurant pour les bénévoles.
+   IDEA: le panneau d'affichage du club-house, où l'on punaise affiches et documents.
+   PICTURE: la zone de dépôt de l'affiche, grande, au centre de l'écran.
+   COLOUR and TYPE: noir club, or du blason ; Archivo condensé pour les titres, Inter pour le texte.
+   LAYOUT: en-tête, onglets, formulaire de dépôt puis liste des publications. */
+:root{color-scheme:dark;--bg:#0A0A0B;--card:#151517;--line:#26262a;--line2:#3a3a40;--ink:#F5F5F7;--mute:#a1a1aa;--gold:#F2C230;--bad:#ffb4a8;--ok:#8EE3A8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(10,10,11,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand strong{font-family:Archivo;font-stretch:80%;font-weight:900;font-size:22px;text-transform:uppercase}
+.sub{font-size:13px;color:var(--mute)}
+.right{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.role{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.role i{width:9px;height:9px;border-radius:50%;background:#52525b}.role.on i{background:var(--gold)}
+.ghost{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.ghost:hover{border-color:var(--gold)}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><img src="../img/logo.png" alt="Logo ESPB"><div><strong>Espace club</strong><div class="sub">ES Pays Blanc · réservé aux personnes autorisées</div></div></a>
+<div class="right"><span class="role" id="role" hidden><i></i><span id="roleTxt"></span></span><button class="ghost" id="logout" type="button" hidden>Se déconnecter</button><a class="ghost" href="../" style="text-decoration:none;color:var(--ink)">Voir le site</a></div>
+</div></header>
+
+<style>
+.login{max-width:520px;margin:9vh auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.login h1{font-size:clamp(32px,6vw,44px);font-weight:900;text-transform:uppercase}
+.login p{color:var(--mute)}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.f label.tg{display:inline-flex}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;min-height:44px}
+.f textarea{min-height:120px;resize:vertical}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:700;background:var(--gold);color:#121214}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:14px;color:var(--mute)}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.note{border:1px dashed var(--line2);border-radius:14px;padding:14px 16px;color:var(--mute);font-size:15px;margin-bottom:22px}
+</style>
+<main class="wrap">
+<section class="login" id="vLogin" hidden>
+<h1>Espace club</h1>
+<p>Entrez votre adresse e-mail : vous recevez un lien de connexion, sans mot de passe. Seules les personnes autorisées par le responsable du site peuvent publier.</p>
+<form class="f" id="loginForm">
+<label>Adresse e-mail<input id="email" type="email" required autocomplete="email" placeholder="prenom.nom@exemple.fr"></label>
+<button class="btn" type="submit" id="loginBtn">Recevoir le lien de connexion</button>
+<span class="status" id="loginMsg" role="status"></span>
+</form>
+</section>
+<section class="login" id="vSetup" hidden>
+<h1>À configurer</h1>
+<p>L'Espace club n'est pas encore relié à sa base de données. Renseignez <b>supabaseUrl</b> et <b>supabaseAnonKey</b> dans le fichier <b>config.js</b> du site.</p>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-block:22px 4px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 18px;font-weight:600;min-height:44px}
+.tab[aria-selected=true]{background:var(--gold);color:#0A0A0B;border-color:var(--gold)}
+.intro{padding-block:20px}
+.intro h1{font-size:clamp(32px,4.5vw,48px);font-weight:900;text-transform:uppercase}
+.intro p{margin:8px 0 0;color:var(--mute);max-width:680px}
+.drop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:28px}
+@media(max-width:760px){.drop{grid-template-columns:1fr}}
+.zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;border:2px dashed var(--line2);border-radius:16px;text-align:center;padding:18px;overflow:hidden}
+.zone.hot{border-color:var(--gold)}
+.zone img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bg)}
+.zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.big{font-family:Archivo;font-stretch:80%;font-weight:800;font-size:22px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.h2{font-size:26px;font-weight:800;margin:6px 0 12px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding-bottom:60px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.post img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--bg)}
+.post div{padding:14px 16px;display:grid;gap:6px}
+.post h3{font-size:20px;font-weight:800}
+.meta{font-size:13px;color:var(--mute)}
+.chip{justify-self:start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line2)}
+.del{justify-self:start;background:none;border:0;color:var(--bad);font-weight:600;padding:8px 0;min-height:44px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:36px 10px;border:1px dashed var(--line2);border-radius:18px}
+.doc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.doc .ic{flex:none;width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--gold)}
+.doc .tx{flex:1 1 240px}
+.doc a{font-weight:700;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;padding-bottom:60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.person{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.person strong{flex:1 1 180px;overflow-wrap:anywhere}
+.tg{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:#F2C230}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px}
+td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:middle}
+td input,td select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px;min-height:44px}
+td.n{white-space:nowrap}
+.step{width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:transparent;font-weight:800}
+.goals{display:inline-block;min-width:2.2em;text-align:center;font-family:Archivo;font-weight:900;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi b{display:block;font-family:Archivo;font-stretch:80%;font-weight:900;font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.steps{margin:0;padding-left:20px;color:#d9d9de}.steps li{margin:6px 0}
+</style>
+<div id="vApp" hidden>
+<nav class="tabs" role="tablist" aria-label="Rubriques de l'Espace club">
+<button class="tab" role="tab" id="t-aff" aria-selected="true">Affiches et actus</button>
+<button class="tab" role="tab" id="t-doc" aria-selected="false">Documents</button>
+<button class="tab" role="tab" id="t-but" aria-selected="false">Buteurs</button>
+<button class="tab" role="tab" id="t-aud" aria-selected="false">Audience</button>
+<button class="tab" role="tab" id="t-acc" aria-selected="false" hidden>Accès</button>
+</nav>
+
+<section id="p-aff">
+<div class="intro"><h1>Affiches et actus</h1><p>Déposez une affiche, écrivez un titre et quelques lignes, publiez : elle apparaît tout de suite dans les Actus et les Médias du site.</p></div>
+<div class="note" id="affNo" hidden>Vous n'avez pas le droit de publier des affiches. Demandez-le au responsable du site.</div>
+<form class="drop" id="affForm" hidden>
+<div class="zone" id="affZone"><span class="big">Déposer une affiche</span><span class="status">Image JPEG, PNG ou WebP, glissée ici ou choisie</span><input type="file" id="affFile" accept="image/png,image/jpeg,image/webp" aria-label="Choisir une affiche"><img id="affPrev" alt="" hidden></div>
+<div class="f">
+<label>Titre<input id="aTitle" required maxlength="140" placeholder="ex. Concours de belote du 14 novembre"></label>
+<div class="row2"><label>Catégorie<select id="aCat"><option>Événement</option><option>Match</option><option>Jeunes</option><option>Boutique</option><option>Partenaires</option><option>Club</option></select></label><label>Date de l'événement<input id="aDate" maxlength="160" placeholder="ex. samedi 19 décembre 2026, 19h"></label></div>
+<label>Lieu<input id="aPlace" maxlength="140" placeholder="ex. Salle de Kerhuel, La Turballe"></label>
+<label>Description<textarea id="aBody" maxlength="3000" placeholder="Prix, horaires, inscriptions, contact…"></textarea></label>
+<div class="act"><button class="btn" id="aPub" type="submit" disabled>Publier sur le site</button><span class="status" id="affMsg" role="status"></span></div>
+</div>
+</form>
+<h2 class="h2">Affiches en ligne</h2>
+<div class="board" id="affList"><p class="empty">Chargement…</p></div>
+</section>
+
+<section id="p-doc" hidden>
+<div class="intro"><h1>Documents</h1><p>Licences, convocations, règlements, comptes rendus : ajoutés ici, ils sont aussitôt dans la page Documents du site.</p></div>
+<div class="note" id="docNo" hidden>Vous n'avez pas le droit d'ajouter des documents. Demandez-le au responsable du site.</div>
+<form class="drop" id="docForm" hidden>
+<div class="zone" id="docZone"><span class="big">Déposer un document</span><span class="status" id="docName">PDF ou image, 15 Mo au plus</span><input type="file" id="docFile" accept="application/pdf,image/png,image/jpeg,image/webp" aria-label="Choisir un document"></div>
+<div class="f">
+<label>Titre<input id="dTitle" required maxlength="140"></label>
+<label>Catégorie<select id="dCat"><option>Licences</option><option>Convocations</option><option>Règlements</option><option>Comptes rendus</option><option>Féminines GFP44</option><option>Autres</option></select></label>
+<label>Description courte<textarea id="dBody" maxlength="600" style="min-height:90px"></textarea></label>
+<div class="act"><button class="btn" id="dPub" type="submit" disabled>Ajouter au site</button><span class="status" id="docMsg" role="status"></span></div>
+</div>
+</form>
+<h2 class="h2">Documents en ligne</h2>
+<div id="docList" style="padding-bottom:60px"><p class="empty">Chargement…</p></div>
+</section>
+
+<section id="p-but" hidden>
+<div class="intro"><h1>Buteurs seniors</h1><p>Le classement des buteurs de la page Buteurs. Ajoutez un but avec +, corrigez le détail par compétition, ajoutez un joueur. Les buts relevés par le District sur les feuilles de match servent aux séries.</p></div>
+<div class="note" id="butNo" hidden>Vous n'avez pas le droit de modifier les buteurs. Demandez-le au responsable du site.</div>
+<div class="box scroll" style="margin-bottom:60px"><table><thead><tr><th>Joueur</th><th>Équipe</th><th>Buts</th><th>Détail par compétition</th><th></th></tr></thead><tbody id="butRows"></tbody></table>
+<div class="act" style="margin-top:14px" id="butAddRow"><button class="btn" id="butAdd" type="button">Ajouter un joueur</button><span class="status" id="butMsg" role="status"></span></div></div>
+</section>
+
+<section id="p-aud" hidden>
+<div class="intro"><h1>Audience</h1><p>Visiteurs, pages les plus vues, téléphone ou ordinateur, provenance : tout est mesuré par GoatCounter, sans cookie.</p></div>
+<div class="kpis" id="kpis"></div>
+<div class="cols"><div class="box"><h2 class="h2">Statistiques détaillées</h2><p id="audTxt" class="status"></p><p><a class="btn" id="audLink" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Ouvrir le tableau de bord</a></p></div>
+<div class="box"><h2 class="h2">Publications</h2><div id="pubStats" class="status"></div></div></div>
+</section>
+
+<section id="p-acc" hidden>
+<div class="intro"><h1>Accès</h1><p>Vous seul voyez cet onglet. Ajoutez l'adresse e-mail d'un bénévole et cochez ce qu'il peut faire : il se connecte ensuite ici avec son adresse, sans compte à créer.</p></div>
+<div class="cols">
+<form class="box f" id="accForm"><h2 class="h2">Ajouter une personne</h2>
+<label>Adresse e-mail<input id="mEmail" type="email" required autocomplete="off"></label>
+<label>Nom<input id="mName" maxlength="80" placeholder="ex. Maxime, référent U10-U12"></label>
+<div class="act"><label class="tg"><input type="checkbox" id="mAff" checked>Affiches</label><label class="tg"><input type="checkbox" id="mDoc">Documents</label><label class="tg"><input type="checkbox" id="mBut">Buteurs</label></div>
+<div class="act"><button class="btn" type="submit">Donner l'accès</button><span class="status" id="accMsg" role="status"></span></div></form>
+<div class="box"><h2 class="h2">Personnes autorisées</h2><div id="members"></div></div>
+</div>
+</section>
+</div>
+</main>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CFG = window.ESPB_CONFIG || {};
+const show = (id) => ['vLogin', 'vSetup', 'vApp'].forEach((k) => { $(k).hidden = k !== id; });
+if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) { show('vSetup'); throw new Error('config'); }
+const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+let me = null, M = {}, posts = [], docs = [], buts = [], members = [], affBlob = null, docBlob = null;
+const can = (k) => !!(M.is_owner || M['can_' + k]);
+const url = (p) => sb.storage.from('media').getPublicUrl(p).data.publicUrl;
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const say = (el, t, cls) => { el.textContent = t; el.className = 'status' + (cls ? ' ' + cls : ''); };
+
+/* ---------- connexion par lien e-mail ---------- */
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('email').value.trim().toLowerCase(); if (!email) return;
+  $('loginBtn').disabled = true; say($('loginMsg'), 'Envoi du lien…');
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+  $('loginBtn').disabled = false;
+  if (error) say($('loginMsg'), 'Envoi impossible : ' + error.message, 'bad');
+  else say($('loginMsg'), 'C’est envoyé : ouvrez le lien reçu sur ' + email + ' (pensez aux indésirables).', 'ok');
+});
+$('logout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+/* ---------- onglets ---------- */
+const tabs = ['aff', 'doc', 'but', 'aud', 'acc'];
+function tab(t) { tabs.forEach((k) => { $('t-' + k).setAttribute('aria-selected', k === t); $('p-' + k).hidden = k !== t; }); try { history.replaceState(null, '', '#' + t); } catch (e) {} if (t === 'aud') renderAud(); }
+tabs.forEach((k) => $('t-' + k).addEventListener('click', () => tab(k)));
+
+/* ---------- données ---------- */
+async function loadAll() {
+  const [a, b, c] = await Promise.all([
+    sb.from('posts').select('*').order('created_at', { ascending: false }),
+    sb.from('docs').select('*').order('created_at', { ascending: false }),
+    sb.from('buteurs').select('*').order('goals', { ascending: false }).order('name')
+  ]);
+  posts = a.data || []; docs = b.data || []; buts = c.data || [];
+  renderPosts(); renderDocs(); renderButs();
+  if (M.is_owner) { const m = await sb.from('members').select('*').order('created_at'); members = m.data || []; renderMembers(); }
+}
+function renderPosts() {
+  const el = $('affList');
+  if (!posts.length) { el.innerHTML = '<p class="empty">Aucune affiche publiée pour l’instant.</p>'; return; }
+  el.innerHTML = posts.map((d) => { const mine = M.is_owner || (can('affiches') && d.author_email === me); return '<article class="post"><img src="' + esc(url(d.image_path)) + '" alt="' + esc(d.title) + '" loading="lazy"><div><span class="chip">' + esc(d.category) + '</span><h3>' + esc(d.title) + '</h3><span class="meta">' + esc([d.date_text, d.place].filter(Boolean).join(' · ')) + '</span>' + (mine ? '<button class="del" type="button" data-del-post="' + esc(d.id) + '">Retirer du site</button>' : '') + '</div></article>'; }).join('');
+}
+function renderDocs() {
+  const el = $('docList');
+  if (!docs.length) { el.innerHTML = '<p class="empty">Aucun document pour l’instant.</p>'; return; }
+  el.innerHTML = docs.map((d) => { const mine = M.is_owner || (can('documents') && d.author_email === me); const kind = /pdf/.test(d.content_type || '') ? 'PDF' : 'IMG'; return '<div class="doc"><span class="ic">' + kind + '</span><div class="tx"><a href="' + esc(url(d.file_path)) + '" target="_blank" rel="noopener">' + esc(d.title) + '</a><div class="meta">' + esc([d.category, d.body].filter(Boolean).join(' · ')) + '</div></div>' + (mine ? '<button class="del" type="button" data-del-doc="' + esc(d.id) + '">Retirer du site</button>' : '') + '</div>'; }).join('');
+}
+document.addEventListener('click', async (e) => {
+  const p = e.target.closest('[data-del-post]'), d = e.target.closest('[data-del-doc]');
+  if (!p && !d) return;
+  if (!window.confirm('Retirer ce contenu du site ? Il sera supprimé définitivement.')) return;
+  try {
+    if (p) { const row = posts.find((x) => x.id === p.dataset.delPost); const r = await sb.from('posts').delete().eq('id', row.id); if (r.error) throw r.error; await sb.storage.from('media').remove([row.image_path]); }
+    if (d) { const row = docs.find((x) => x.id === d.dataset.delDoc); const r = await sb.from('docs').delete().eq('id', row.id); if (r.error) throw r.error; await sb.storage.from('media').remove([row.file_path]); }
+    await loadAll();
+  } catch (err) { say(p ? $('affMsg') : $('docMsg'), 'Suppression impossible : ' + (err.message || err), 'bad'); }
+});
+
+/* ---------- affiches ---------- */
+function hot(zone, input) { input.addEventListener('dragenter', () => zone.classList.add('hot')); input.addEventListener('dragleave', () => zone.classList.remove('hot')); input.addEventListener('drop', () => zone.classList.remove('hot')); }
+hot($('affZone'), $('affFile')); hot($('docZone'), $('docFile'));
+async function shrink(file) {
+  // réduit les très grandes affiches (2000 px de côté au plus) pour un site rapide
+  try {
+    const bmp = await createImageBitmap(file); const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    if (k === 1 && file.size < 1.5e6) return file;
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res) => c.toBlob((b) => res(b || file), 'image/jpeg', 0.86));
+  } catch (e) { return file; }
+}
+$('affFile').addEventListener('change', async () => {
+  const f = $('affFile').files[0]; if (!f) return;
+  affBlob = await shrink(f); $('affPrev').src = URL.createObjectURL(affBlob); $('affPrev').hidden = false; $('aPub').disabled = false;
+  if (!$('aTitle').value) $('aTitle').value = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 140);
+});
+$('affForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!affBlob || !can('affiches')) return;
+  if (!$('aTitle').value.trim()) { say($('affMsg'), 'Ajoutez un titre.', 'bad'); return; }
+  $('aPub').disabled = true; say($('affMsg'), 'Publication en cours…');
+  const ext = affBlob.type === 'image/png' ? 'png' : affBlob.type === 'image/webp' ? 'webp' : 'jpg';
+  const path = 'affiches/' + uid() + '.' + ext;
+  try {
+    const up = await sb.storage.from('media').upload(path, affBlob, { contentType: affBlob.type || 'image/jpeg', upsert: false }); if (up.error) throw up.error;
+    const r = await sb.from('posts').insert({ title: $('aTitle').value.trim(), category: $('aCat').value, date_text: $('aDate').value.trim(), place: $('aPlace').value.trim(), body: $('aBody').value.trim(), image_path: path }); if (r.error) { await sb.storage.from('media').remove([path]); throw r.error; }
+    $('affForm').reset(); $('affPrev').hidden = true; affBlob = null; say($('affMsg'), 'Affiche publiée : elle est déjà en ligne.', 'ok'); await loadAll();
+  } catch (err) { $('aPub').disabled = false; say($('affMsg'), 'Publication impossible : ' + (err.message || err), 'bad'); }
+});
+
+/* ---------- documents ---------- */
+$('docFile').addEventListener('change', () => { const f = $('docFile').files[0]; if (!f) return; if (f.size > 15 * 1048576) { say($('docMsg'), 'Fichier trop lourd (15 Mo au plus).', 'bad'); return; } docBlob = f; $('docName').textContent = f.name; if (!$('dTitle').value) $('dTitle').value = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 140); $('dPub').disabled = false; });
+$('docForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!docBlob || !can('documents')) return;
+  $('dPub').disabled = true; say($('docMsg'), 'Envoi en cours…');
+  const ext = (docBlob.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'pdf';
+  const path = 'documents/' + uid() + '.' + ext;
+  try {
+    const up = await sb.storage.from('media').upload(path, docBlob, { contentType: docBlob.type, upsert: false }); if (up.error) throw up.error;
+    const r = await sb.from('docs').insert({ title: $('dTitle').value.trim() || docBlob.name, category: $('dCat').value, body: $('dBody').value.trim(), file_path: path, content_type: docBlob.type, size_bytes: docBlob.size }); if (r.error) { await sb.storage.from('media').remove([path]); throw r.error; }
+    $('docForm').reset(); docBlob = null; $('docName').textContent = 'PDF ou image, 15 Mo au plus'; say($('docMsg'), 'Document ajouté : il est déjà en ligne.', 'ok'); await loadAll();
+  } catch (err) { $('dPub').disabled = false; say($('docMsg'), 'Envoi impossible : ' + (err.message || err), 'bad'); }
+});
+
+/* ---------- buteurs ---------- */
+function renderButs() {
+  const ok = can('buteurs'); $('butNo').hidden = ok; $('butAddRow').hidden = !ok;
+  $('butRows').innerHTML = buts.map((b) => ok
+    ? '<tr data-id="' + esc(b.id) + '"><td><input data-f="name" value="' + esc(b.name) + '" maxlength="80" aria-label="Joueur"></td><td><select data-f="team" aria-label="Équipe"><option' + (b.team === 'ESPB' ? ' selected' : '') + '>ESPB</option><option' + (b.team === 'ESPB 2' ? ' selected' : '') + '>ESPB 2</option></select></td><td class="n"><button class="step" type="button" data-step="-1" aria-label="Retirer un but">−</button> <span class="goals">' + b.goals + '</span> <button class="step" type="button" data-step="1" aria-label="Ajouter un but">+</button></td><td><input data-f="detail" value="' + esc(b.detail) + '" maxlength="200" aria-label="Détail"></td><td><button class="del" type="button" data-del-but>Supprimer</button></td></tr>'
+    : '<tr><td>' + esc(b.name) + '</td><td>' + esc(b.team) + '</td><td class="n"><span class="goals">' + b.goals + '</span></td><td>' + esc(b.detail) + '</td><td></td></tr>').join('') || '<tr><td colspan="5" class="status">Aucun buteur.</td></tr>';
+}
+async function saveBut(id, patch) {
+  const r = await sb.from('buteurs').update(Object.assign({ updated_at: new Date().toISOString() }, patch)).eq('id', id);
+  say($('butMsg'), r.error ? 'Enregistrement impossible : ' + r.error.message : 'Enregistré : déjà à jour sur le site.', r.error ? 'bad' : 'ok');
+}
+$('butRows').addEventListener('click', async (e) => {
+  const tr = e.target.closest('tr[data-id]'); if (!tr) return; const b = buts.find((x) => x.id === tr.dataset.id); if (!b) return;
+  const st = e.target.closest('[data-step]');
+  if (st) { b.goals = Math.max(0, b.goals + +st.dataset.step); tr.querySelector('.goals').textContent = b.goals; await saveBut(b.id, { goals: b.goals }); }
+  if (e.target.closest('[data-del-but]') && window.confirm('Supprimer ' + b.name + ' du classement ?')) { const r = await sb.from('buteurs').delete().eq('id', b.id); if (!r.error) await loadAll(); }
+});
+$('butRows').addEventListener('change', async (e) => { const tr = e.target.closest('tr[data-id]'); const f = e.target.dataset.f; if (!tr || !f) return; await saveBut(tr.dataset.id, { [f]: e.target.value.trim() }); });
+$('butAdd').addEventListener('click', async () => { const r = await sb.from('buteurs').insert({ name: 'Nouveau joueur', team: 'ESPB', goals: 1, detail: '' }); if (r.error) say($('butMsg'), r.error.message, 'bad'); else await loadAll(); });
+
+/* ---------- audience ---------- */
+function renderAud() {
+  const gc = CFG.goatcounter;
+  $('audLink').hidden = !gc; if (gc) $('audLink').href = 'https://' + gc + '.goatcounter.com';
+  $('audTxt').textContent = gc ? 'Le tableau de bord GoatCounter détaille les visites jour par jour, les pages les plus ouvertes, les appareils, les navigateurs et les sites d’où viennent les visiteurs.' : 'La mesure d’audience n’est pas encore activée : ajoutez le code GoatCounter dans config.js.';
+  const month = Date.now() - 30 * 864e5;
+  const rec = posts.filter((p) => Date.parse(p.created_at) > month).length + docs.filter((d) => Date.parse(d.created_at) > month).length;
+  $('kpis').innerHTML = [[posts.length, 'affiches en ligne'], [docs.length, 'documents'], [rec, 'publications sur 30 jours'], [buts.reduce((a, b) => a + b.goals, 0), 'buts seniors cette saison']].map((k) => '<div class="kpi"><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></div>').join('');
+  const by = {}; posts.concat(docs).forEach((x) => { by[x.author_email] = (by[x.author_email] || 0) + 1; });
+  $('pubStats').innerHTML = Object.keys(by).length ? Object.entries(by).sort((a, b) => b[1] - a[1]).map((x) => esc(x[0]) + ' : ' + x[1] + ' publication' + (x[1] > 1 ? 's' : '')).join('<br>') : 'Aucune publication pour l’instant.';
+}
+
+/* ---------- accès (responsable) ---------- */
+function renderMembers() {
+  $('members').innerHTML = members.map((m) => '<div class="person" data-email="' + esc(m.email) + '"><strong>' + esc(m.name || m.email) + '<br><span class="meta">' + esc(m.email) + '</span></strong>' + (m.is_owner ? '<span class="chip">Responsable</span>' : ['affiches', 'documents', 'buteurs'].map((k) => '<label class="tg"><input type="checkbox" data-right="' + k + '"' + (m['can_' + k] ? ' checked' : '') + '>' + k.charAt(0).toUpperCase() + k.slice(1) + '</label>').join('') + '<button class="del" type="button" data-del-member>Retirer</button>') + '</div>').join('') || '<p class="status">Personne pour l’instant.</p>';
+}
+$('members').addEventListener('change', async (e) => { const row = e.target.closest('[data-email]'); const k = e.target.dataset.right; if (!row || !k) return; const r = await sb.from('members').update({ ['can_' + k]: e.target.checked }).eq('email', row.dataset.email); if (r.error) { e.target.checked = !e.target.checked; say($('accMsg'), r.error.message, 'bad'); } });
+$('members').addEventListener('click', async (e) => { if (!e.target.closest('[data-del-member]')) return; const row = e.target.closest('[data-email]'); if (!window.confirm('Retirer l’accès de ' + row.dataset.email + ' ?')) return; const r = await sb.from('members').delete().eq('email', row.dataset.email); if (!r.error) await loadAll(); });
+$('accForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('mEmail').value.trim().toLowerCase(); if (!email) return;
+  const r = await sb.from('members').upsert({ email, name: $('mName').value.trim() || null, can_affiches: $('mAff').checked, can_documents: $('mDoc').checked, can_buteurs: $('mBut').checked });
+  if (r.error) say($('accMsg'), 'Impossible : ' + r.error.message, 'bad');
+  else { $('accForm').reset(); $('mAff').checked = true; say($('accMsg'), 'Accès donné. Envoyez-lui l’adresse de cette page : il se connecte avec son e-mail.', 'ok'); await loadAll(); }
+});
+
+/* ---------- démarrage ---------- */
+async function start(session) {
+  if (!session) { show('vLogin'); $('role').hidden = true; $('logout').hidden = true; return; }
+  me = String(session.user.email || '').toLowerCase();
+  const r = await sb.from('members').select('*').eq('email', me).maybeSingle();
+  M = r.data || {};
+  show('vApp'); $('logout').hidden = false; $('role').hidden = false;
+  const parts = M.is_owner ? ['Responsable du site'] : ['affiches', 'documents', 'buteurs'].filter((k) => M['can_' + k]).map((k) => k.charAt(0).toUpperCase() + k.slice(1));
+  $('roleTxt').textContent = parts.length ? parts.join(' · ') : 'Aucun droit pour l’instant';
+  $('role').classList.toggle('on', parts.length > 0);
+  $('affForm').hidden = !can('affiches'); $('affNo').hidden = can('affiches');
+  $('docForm').hidden = !can('documents'); $('docNo').hidden = can('documents');
+  $('t-acc').hidden = !M.is_owner;
+  await loadAll();
+  const h = (location.hash || '').slice(1); if (tabs.includes(h) && (h !== 'acc' || M.is_owner)) tab(h);
+}
+sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') start(session); });
+}
+</script>
+</body>
+</html>
