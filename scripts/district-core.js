@@ -150,6 +150,67 @@
     const o = old || [];
     return ['f' + f.maNo, key, p.label, p.time, c.short, c.full, home, away, st === 'P' ? scoreOf(f) : null, st === 'P' ? resultOf(f) : st, o[10] || '', o[11] || '', o[12] || '', f.date, String(f.maNo)];
   }
-  const api = { TEAMS, ngState, matchesIn, titleCase, standingsOf, detailsOf, rowOf, compOf, scoreOf, parisParts, fullName, strip, sideOf };
+
+  /* Mise à jour complète des données à partir du District.
+     get(path) renvoie le HTML d'une page de epreuves.fff.fr (ou null). */
+  async function runUpdate(data, get, log) {
+    log = log || (() => {});
+    const CLUB = '/competition/club/544522-entente-sportive-du-pays-blanc';
+    const before = JSON.stringify(Object.assign({}, data, { updated: '' }));
+    const { VEN, T, SEN } = data;
+    let MD = data.MD, SM = data.SM;
+    const found = {};
+    const clubHtml = await get(CLUB + '/club');
+    if (!clubHtml) { log('District injoignable : rien à faire.'); return { data, changed: false, ok: false }; }
+    matchesIn(ngState(clubHtml)).forEach((f) => { found[f.maNo] = f; });
+    for (const id of Object.keys(TEAMS)) {
+      const html = await get(CLUB + '/equipe/' + id);
+      if (!html) continue;
+      try { matchesIn(ngState(html)).forEach((f) => { found[f.maNo] = found[f.maNo] || f; }); } catch (e) { log(id + ' ' + e.message); }
+      const st = standingsOf(html); const key = TEAMS[id];
+      if (st && T[key]) {
+        const maxJ = Math.max(...st.split(';').map((l) => +l.split('|')[2] || 0));
+        T[key][2] = st;
+        T[key][1] = T[key][1].replace(/après \d+ journées?/, 'après ' + maxJ + ' journée' + (maxJ > 1 ? 's' : ''));
+      }
+    }
+    const day = (iso) => String(iso || '').slice(0, 10);
+    const byNo = {}; MD.forEach((m) => { if (m[14]) byNo[m[14]] = m; });
+    const legacy = (row) => MD.find((m) => !m[14] && m[1] === row[1] && day(m[13]) === day(row[13]));
+    const known = SEN.map((s) => s[0]);
+    for (const f of Object.values(found)) {
+      const old = byNo[f.maNo] || null;
+      const row = rowOf(f, old || undefined);
+      if (!row) continue;
+      const prev = old || legacy(row);
+      if (prev) { row[10] = row[10] || prev[10]; row[11] = row[11] || prev[11]; row[12] = row[12] || prev[12]; row[0] = prev[0]; }
+      if (prev && prev[8] === row[8]) { row[15] = prev[15] || ''; row[16] = prev[16] || ''; }
+      const needs = (row[8] && row[15] !== 'd') || (!row[10] && row[16] !== 'v' && Date.parse(row[13]) - Date.now() < 15 * 864e5);
+      if (needs) {
+        const html = await get('/competition/match/' + (f.slug || f.maNo));
+        if (html) {
+          try { const d = detailsOf(ngState(html), VEN); if (d) { if (d.events) row[11] = d.events; if (d.referee) row[12] = d.referee; if (d.venue) row[10] = d.venue; if (row[8]) row[15] = 'd'; row[16] = 'v'; } } catch (e) { log('match ' + f.maNo + ' ' + e.message); }
+        }
+      }
+      if (prev) MD[MD.indexOf(prev)] = row; else MD.push(row);
+      if ((row[1] === 'a' || row[1] === 'b') && row[8]) {
+        const teamLbl = row[1] === 'a' ? 'ESPB' : 'ESPB 2';
+        const scorers = (row[11] || '').split(';').map((e) => e.split('|')).filter((x) => x[1] === 'B' && x[2] === 'E' && !/csc/.test(x[3])).map((x) => fullName(x[3], known));
+        const line = [teamLbl, parisParts(row[13]).short, compOf(f).sm, row[6] + ' ' + row[8] + ' ' + row[7], scorers.join(';'), row[13], String(f.maNo)];
+        const i = SM.findIndex((s) => s[6] === String(f.maNo) || (!s[6] && s[0] === teamLbl && day(s[5]) === day(row[13])));
+        if (i >= 0) { if (!line[4] && SM[i][4]) line[4] = SM[i][4]; SM[i] = line; } else SM.push(line);
+      }
+    }
+    const limit = Date.now() - 70 * 864e5;
+    MD = MD.filter((m) => !m[13] || Date.parse(m[13]) >= limit || !m[8]);
+    MD.sort((a, b) => String(a[13]).localeCompare(String(b[13])));
+    SM.sort((a, b) => String(a[5]).localeCompare(String(b[5])));
+    data.MD = MD; data.SM = SM;
+    const changed = JSON.stringify(Object.assign({}, data, { updated: '' })) !== before;
+    if (changed) data.updated = new Date().toISOString();
+    log((changed ? 'Mis à jour : ' : 'Rien de nouveau : ') + Object.keys(found).length + ' matchs lus.');
+    return { data, changed, ok: true };
+  }
+  const api = { runUpdate, TEAMS, ngState, matchesIn, titleCase, standingsOf, detailsOf, rowOf, compOf, scoreOf, parisParts, fullName, strip, sideOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DistrictCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
