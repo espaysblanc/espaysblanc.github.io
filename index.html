@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES Pays Blanc – Site du club</title>
+<meta name="description" content="Site officiel de l’Entente Sportive du Pays Blanc : Piriac-sur-Mer, La Turballe, Saint-Molf. Matchs, classements, buteurs, actus, licences.">
+<meta property="og:title" content="ES Pays Blanc – Site du club">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/logo.png">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#F2C230}a:hover{color:#FFE08A}
+@keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,194,48,.6)}100%{box-shadow:0 0 0 14px rgba(242,194,48,0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.up{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.5);border-color:rgba(242,194,48,.6)}
+.btn{transition:transform .2s,filter .2s;cursor:pointer}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.rb{background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:0}
+.nb{background:none;border:0;font:inherit;cursor:pointer;padding:8px 2px;color:#D9D9DE;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.nb:hover{color:#F2C230}
+.arrow{transition:transform .3s}.lift:hover .arrow{transform:translateX(6px)}
+.bar{transform-origin:left;animation:grow 1.3s cubic-bezier(.2,.7,.2,1) both}
+.row:hover{background:rgba(242,194,48,.08)}
+@keyframes rv{from{opacity:0;translate:0 60px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}.prog{transform-origin:left;animation:grow linear both;animation-timeline:scroll(root)}}
+.lift{position:relative;overflow:hidden}.lift::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);translate:-120% 0;transition:translate .9s ease;pointer-events:none}.lift:hover::after{translate:120% 0}
+@keyframes stripe{from{transform:scaleX(0)}to{transform:scaleX(1)}}.stripe{transform-origin:left;animation:stripe .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flake{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-640px);opacity:0}}
+@keyframes evt{from{opacity:0;translate:-16px 0}to{opacity:1;translate:0 0}}.evt{animation:evt .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}50%{box-shadow:0 0 28px 2px rgba(242,194,48,.45)}}.glow{animation:glow 2.8s ease-in-out infinite}
+.spin{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.spin:hover{transform:rotate(-12deg) scale(1.08)}
+@keyframes curtain{to{transform:translateY(-100%)}}@keyframes ring{to{transform:rotate(360deg)}}@keyframes zoomIn{from{opacity:0;transform:scale(.6);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes scan{0%{top:-10%}100%{top:110%}}@keyframes letter{from{opacity:0;transform:translateY(24px) rotateX(80deg);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes glitter{to{background-position:300px 180px,-200px 120px,0 0}}@keyframes breathe{0%,100%{opacity:.55;transform:translate(-50%,0) scale(1)}50%{opacity:1;transform:translate(-50%,0) scale(1.12)}}@keyframes hint{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
+.glit{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(242,194,48,.9) 0 1px,transparent 1.5px),linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));background-size:7px 7px,11px 11px,100% 100%;animation:glitter 14s linear infinite;-webkit-text-stroke:1px rgba(255,255,255,.12)}
+@supports (animation-timeline: view()){@keyframes heroOut{to{opacity:.15;transform:translateY(-140px) scale(1.08)}}.heroOut{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 700px}}
+@property --n{syntax:"<integer>";inherits:false;initial-value:0}@keyframes count{from{--n:0}to{--n:var(--to)}}.cnt{counter-reset:n var(--n);animation:count 2.2s cubic-bezier(.2,.7,.2,1) .3s both}.cnt::after{content:counter(n)}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes ang{to{--ang:360deg}}.gborder{border:1px solid transparent!important;background:linear-gradient(#151517,#151517) padding-box,conic-gradient(from var(--ang),#2F6FB8,#1E9B48,#F2C230,transparent 60%,#2F6FB8) border-box!important;animation:ang 5s linear infinite}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@supports (animation-timeline: view()){.wipe{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 35%}}
+.h2u{position:relative;display:inline-block}.h2u::after{content:"";position:absolute;left:0;bottom:-10px;height:4px;width:100%;background:linear-gradient(90deg,#2F6FB8,#1E9B48,#F2C230);transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) .2s both}
+.tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.tilt:hover{transform:perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-6px)}
+@keyframes shimmer{to{background-position:200% 0}}.shim{background:linear-gradient(90deg,#F5F5F7 0%,#F5F5F7 40%,#F2C230 50%,#F5F5F7 60%,#F5F5F7 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+@keyframes cycle{0%{opacity:0;transform:translateY(40px) scale(.94)}6%,28%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-40px) scale(1.04)}}
+@keyframes coin{0%,8%{transform:rotateY(0)}42%,58%{transform:rotateY(180deg)}92%,100%{transform:rotateY(360deg)}}
+.story{position:relative;height:100vh}.stage{position:relative;height:100vh;overflow:hidden}
+.chap{opacity:0}
+@supports (animation-timeline: view()){
+.story{height:100vh}
+.st{animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 100vh}
+
+@keyframes sIntro{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+@keyframes sLogo{0%{transform:translateY(0) scale(1)}100%{transform:translateY(30vh) scale(.7);opacity:.2}}
+@keyframes c4{0%,8%{opacity:0;transform:translateY(70px)}15%,46%{opacity:1;transform:none}52%,100%{opacity:0;transform:translateY(-60px)}}
+@keyframes cJ{0%,50%{opacity:0;transform:translateY(70px)}57%,78%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(-60px)}}
+@keyframes c5{0%,83%{opacity:0;transform:translateY(70px) scale(.96)}90%,100%{opacity:1;transform:none}}
+}
+.travel{display:none}
+@supports (animation-timeline: scroll()){
+.travel{display:block;animation:travel linear both;animation-timeline:scroll(root);animation-range:0 750px}
+.travelSpin{animation:tspin linear both;animation-timeline:scroll(root)}
+.staticLogo{visibility:hidden}
+@keyframes travel{0%{transform:translate(0,141px) scale(1)}100%{transform:translate(calc(50vw - 110px),calc(100vh - 170px)) scale(.36)}}
+@keyframes tspin{0%{transform:rotateY(0) rotate(0)}12%{transform:rotateY(360deg) rotate(-12deg)}100%{transform:rotateY(1440deg) rotate(0)}}
+.par{animation:par linear both;animation-timeline:view();animation-range:cover}@keyframes par{from{transform:translateY(50px) scale(1.12)}to{transform:translateY(-50px) scale(1)}}
+.slideL{animation:slideL linear both;animation-timeline:view();animation-range:entry 0% cover 30%}@keyframes slideL{from{opacity:0;translate:-120px 0}to{opacity:1;translate:0 0}}
+.slideR{animation:slideR linear both;animation-timeline:view();animation-range:entry 0% cover 30%}@keyframes slideR{from{opacity:0;translate:120px 0}to{opacity:1;translate:0 0}}
+.mband{animation:mband linear both;animation-timeline:view()}@keyframes mband{from{translate:10% 0}to{translate:-25% 0}}
+.pop{animation:pop linear both;animation-timeline:view();animation-range:entry 0% cover 35%}@keyframes pop{from{opacity:0;scale:.6;rotate:-8deg}to{opacity:1;scale:1;rotate:0deg}}
+}
+@keyframes gy1{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}@keyframes gy2{from{transform:rotateY(68deg) rotateZ(0)}to{transform:rotateY(68deg) rotateZ(-360deg)}}@keyframes gy3{from{transform:rotateX(55deg) rotateY(-40deg) rotateZ(0)}to{transform:rotateX(55deg) rotateY(-40deg) rotateZ(360deg)}}
+@keyframes ripA{from{transform:translate(-50%,-50%) scale(.15);opacity:.75}to{transform:translate(-50%,-50%) scale(3);opacity:0}}@keyframes ripB{from{transform:translate(-50%,-50%) scale(.15);opacity:.75}to{transform:translate(-50%,-50%) scale(3);opacity:0}}
+@keyframes wave{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.03);transition:border-color .3s,color .3s,transform .3s}.chip:hover{border-color:#F2C230;color:#F2C230;transform:translateY(-3px)}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 2px #FF7A1A)}50%{transform:scale(1.15) rotate(3deg);filter:drop-shadow(0 0 6px #FFB020)}}.flame{animation:flick 1.1s ease-in-out infinite;transform-origin:50% 90%}
+.trk{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:600}
+.wbtn{display:inline-block;background:#F5F5F7;color:#0A0A0B;border:0;font:inherit;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:17px 30px;cursor:pointer;box-shadow:0 0 30px rgba(255,255,255,.25);transition:box-shadow .3s,transform .3s}.wbtn:hover{box-shadow:0 0 50px rgba(242,194,48,.6);transform:translateY(-2px)}
+.obtn{display:inline-block;background:transparent;color:#F5F5F7;border:1px solid rgba(255,255,255,.35);font:inherit;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:16px 28px;cursor:pointer;transition:border-color .3s,background .3s}.obtn:hover{border-color:#F2C230;background:rgba(242,194,48,.08)}
+</style>
+<style>
+/* ===== Téléphone ===== */
+.mbtn{display:none}
+@media (max-width: 760px){
+  .hlogo{width:40px!important;height:40px!important}
+  .mbtn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:46px;height:46px;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important}
+  .mbtn span{display:block;width:20px;height:2px;border-radius:2px;background:#F5F5F7;transition:transform .25s,opacity .25s}
+  .mbtn[aria-expanded="true"]{border-color:#F2C230!important}
+  .mbtn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .mbtn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .mbtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  nav.mnav{display:none!important}
+  nav.mnav[data-open="true"]{display:flex!important;position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 66px);flex-direction:column;flex-wrap:nowrap!important;gap:0!important;background:#0A0A0B;padding:8px 22px 40px;overflow-y:auto;font-size:15px!important;letter-spacing:.14em!important;animation:up .35s cubic-bezier(.2,.7,.2,1) both}
+  nav.mnav .nb{width:100%;text-align:left;padding:17px 2px;border-bottom:1px solid rgba(255,255,255,.08)!important}
+  [style*="clamp(52px, 8vw, 104px)"]{font-size:clamp(34px,11vw,52px)!important}
+  [style*="clamp(48px, 5.6vw, 88px)"],[style*="clamp(48px, 6vw, 84px)"]{font-size:clamp(32px,10vw,48px)!important}
+  [style*="clamp(44px, 6vw, 76px)"]{font-size:clamp(30px,9.5vw,44px)!important}
+  [style*="clamp(40px, 4.8vw, 72px)"],[style*="clamp(40px, 4.4vw, 68px)"]{font-size:clamp(30px,9vw,40px)!important}
+  [style*="padding: 80px 24px 100px"]{padding:48px 18px 64px!important}
+  [style*="padding: 90px 24px 70px"],[style*="padding: 70px 24px 70px"],[style*="padding: 70px 24px 110px"],[style*="padding: 80px 24px"]{padding-top:52px!important;padding-left:18px!important;padding-right:18px!important}
+  [style*="padding: 10px 24px"]{padding-left:16px!important;padding-right:16px!important}
+  .m1{grid-template-columns:1fr!important;max-width:420px!important}
+  .m2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #F5F5F7; background: #0A0A0B; overflow-x: clip; min-height: 100vh">
+<template data-if="loading">
+<div role="status" aria-label="Chargement" style="position: fixed; inset: 0; z-index: 100; background: radial-gradient(800px 500px at 50% 40%, #1b170a, #050506 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; overflow: hidden; animation: {{curtain}}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 120px; background: linear-gradient(180deg, transparent, rgba(242,194,48,.08), transparent); animation: scan 2.2s linear infinite"></div>
+<div style="position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.14)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 18px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.18); animation: ring 8s linear infinite reverse"></div>
+<img src="img/logo.png" alt="Logo ESPB" style="width: 170px; height: 170px; object-fit: contain; animation: zoomIn 1s cubic-bezier(.2,.7,.2,1) both; filter: drop-shadow(0 0 30px rgba(242,194,48,.35))">
+</div>
+<div style="display: flex; gap: 2px; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: clamp(20px, 3vw, 30px); letter-spacing: .14em; perspective: 600px">
+<template data-for="letters" data-as="l"><span style="display: inline-block; min-width: {{l.w}}; animation: letter .7s cubic-bezier(.2,.7,.2,1) {{l.d}} both">{{l.c}}</span></template>
+</div>
+<div style="width: 260px"><div style="height: 2px; background: rgba(255,255,255,.1); overflow: hidden"><div style="height: 100%; width: {{pct}}%; background: linear-gradient(90deg, #2F6FB8, #1E9B48, #F2C230); box-shadow: 0 0 12px #F2C230; transition: width .1s linear"></div></div>
+<div class="trk" style="margin-top: 12px; display: flex; justify-content: flex-end; color: #F5F5F7"><span>{{pct}}%</span></div></div>
+<div class="trk" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; font-size: 11px">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: {{lc1}}; transition: color .4s, text-shadow .4s; text-shadow: {{ls1}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><path d="M12 7v14M8 11h8M5 14a7 7 0 0 0 14 0"></path></svg>Piriac</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; color: {{lc2}}; transition: color .4s, text-shadow .4s; text-shadow: {{ls2}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-5 10-6 14-2l4-3v10l-4-3c-4 4-11 3-14-2z"></path><circle cx="14.5" cy="11" r=".6"></circle></svg>La Turballe</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; color: {{lc3}}; transition: color .4s, text-shadow .4s; text-shadow: {{ls3}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V7"></path><path d="M12 7c-2-1-3-3-3-5 2 0 3 2 3 5zm0 0c2-1 3-3 3-5-2 0-3 2-3 5z"></path><path d="M12 12c-2-1-3-3-3-5 2 0 3 2 3 5zm0 0c2-1 3-3 3-5-2 0-3 2-3 5z"></path><path d="M12 17c-2-1-3-3-3-5 2 0 3 2 3 5zm0 0c2-1 3-3 3-5-2 0-3 2-3 5z"></path></svg>Saint-Molf</span>
+</div>
+</div>
+</template>
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(10,10,11,.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="height: 5px; display: flex; overflow: hidden"><span class="stripe" style="flex: 1; background: #2F6FB8"></span><span class="stripe" style="flex: 1; background: #1E9B48; animation-delay: .15s"></span><span class="stripe" style="flex: 1; background: #F2C230; animation-delay: .3s"></span></div>
+<div class="prog" aria-hidden="true" style="position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: linear-gradient(90deg, #2F6FB8, #1E9B48, #F2C230)"></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<button class="rb" onClick="{{goHome}}" style="display: flex; align-items: center; gap: 12px; color: #fff">
+<img class="hlogo" src="img/logo.png" alt="Logo ESPB" style="width: 52px; height: 52px; object-fit: contain">
+<span style="display: flex; flex-direction: column; line-height: 1.05"><strong style="font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 20px; letter-spacing: .02em; text-transform: uppercase">ES Pays Blanc</strong><span style="font-size: 12px; color: #A1A1AA">Piriac · La Turballe · Saint-Molf</span></span>
+</button>
+<button class="rb mbtn" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="{{menuLabel}}"><span></span><span></span><span></span></button>
+<nav class="mnav" data-open="{{menuOpen}}" aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase">
+<template data-for="nav" data-as="n"><button class="nb" onClick="{{n.go}}" style="color: {{n.color}}; border-bottom-color: {{n.line}}">{{n.label}}</button></template>
+</nav>
+</div>
+</header>
+
+<template data-if="is.home">
+<section class="story">
+<div class="stage" style="background: #060607">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(900px 600px at 50% 85%, rgba(242,194,48,.20), transparent 70%), radial-gradient(700px 500px at 15% 100%, rgba(47,111,184,.16), transparent 70%)"></div>
+<div style="position: absolute; left: 50%; top: 40%; width: 280px; height: 280px; margin: -140px 0 0 -140px; perspective: 1400px">
+<div class="st" style="animation-name: sLogo; width: 100%; height: 100%; transform-style: preserve-3d"><img src="img/logo.png" alt="Logo de l'Entente Sportive du Pays Blanc" style="display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 30px rgba(0,0,0,.8))"></div>
+</div>
+<div class="st" style="animation-name: sIntro; position: absolute; left: 0; right: 0; top: 64%; text-align: center">
+<h1 style="margin: 0; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: clamp(40px, 4.8vw, 72px); line-height: .92; text-transform: uppercase; letter-spacing: -.01em">Entente Sportive du Pays Blanc</h1>
+<p style="margin: 26px 0 0; animation: hint 2s ease-in-out infinite"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5F5F7" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></p>
+</div>
+
+
+
+</div>
+</section>
+<section style="background: #060607">
+<div class="rv" style="max-width: 1100px; margin: 0 auto; padding: 90px 24px 70px; text-align: center">
+<p class="trk" style="margin: 0; color: {{accent}}">Saison 2026 – 2027</p>
+<h2 style="margin: 12px 0 28px; font-family: Archivo; font-stretch: 85%; font-style: italic; font-weight: 900; font-size: clamp(40px, 4.4vw, 68px); line-height: .9; text-transform: uppercase">{{leadTitle}}</h2>
+<div class="m1" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 980px; margin: 0 auto">
+<template data-for="leaders" data-as="l"><button class="rb" onClick="{{l.go}}" style="text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); padding: 22px; border-radius: 4px"><span class="trk" style="display: block; color: #A1A1AA">{{l.team}}</span><span style="display: block; margin-top: 8px; font-family: Archivo; font-style: italic; font-weight: 900; font-size: 56px; line-height: 1; color: {{accent}}">{{l.rk}}<sup style="font-size: 24px">{{l.sup}}</sup></span><span style="display: block; margin-top: 6px; color: #D4D4D8">{{l.txt}}</span></button></template>
+</div>
+</div>
+<div class="rv" style="max-width: 1100px; margin: 0 auto; padding: 70px 24px 70px; text-align: center">
+<p class="trk" style="margin: 0; color: {{accent}}">Saison 2026 – 2027 · inscriptions ouvertes</p>
+<h2 style="margin: 12px 0 0; font-family: Archivo; font-stretch: 85%; font-style: italic; font-weight: 900; font-size: clamp(48px, 5.6vw, 88px); line-height: .9; text-transform: uppercase">Rejoins l'ESPB</h2>
+<p style="margin: 14px auto 26px; max-width: 620px; font-size: 18px; color: #D4D4D8">Garçons et filles, débutants ou confirmés : il y a une place pour toi, de l'école de foot aux vétérans.</p>
+<div class="m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 1040px; margin: 0 auto">
+<div style="text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); padding: 20px"><span style="display: block; font-family: Archivo; font-style: italic; font-weight: 900; font-size: 38px; line-height: 1; color: {{accent}}">115 €</span><span style="display: block; margin-top: 8px; color: #D4D4D8">la licence U6 à U13, jusqu'à 155 € pour les seniors</span></div>
+<div style="text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); padding: 20px"><span style="display: block; font-family: Archivo; font-style: italic; font-weight: 900; font-size: 38px; line-height: 1; color: {{accent}}">Offert</span><span style="display: block; margin-top: 8px; color: #D4D4D8">un survêtement complet pour chaque nouveau licencié</span></div>
+<div style="text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); padding: 20px"><span style="display: block; font-family: Archivo; font-style: italic; font-weight: 900; font-size: 38px; line-height: 1; color: {{accent}}">−10 %</span><span style="display: block; margin-top: 8px; color: #D4D4D8">sur la totalité dès 2 licences dans la famille</span></div>
+<div style="text-align: left; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); padding: 20px"><span style="display: block; font-family: Archivo; font-style: italic; font-weight: 900; font-size: 38px; line-height: 1; color: {{accent}}">10</span><span style="display: block; margin-top: 8px; color: #D4D4D8">équipes, dont une section loisir et les féminines GFP44</span></div>
+</div>
+<div style="margin-top: 26px; display: flex; justify-content: center; gap: 12px"><button class="wbtn" onClick="{{goLicences}}">Je m'inscris</button><button class="obtn" onClick="{{goContact}}">Appeler un référent</button></div>
+</div>
+<div class="rv" style="max-width: 1100px; margin: 0 auto; padding: 70px 24px 110px; text-align: center">
+<template data-if="hasNm"><p class="trk" style="margin: 0; color: {{accent}}">{{nm.kicker}}</p>
+<h2 style="margin: 14px 0 0; font-family: Archivo; font-stretch: 85%; font-style: italic; font-weight: 900; font-size: 52px; line-height: .92; text-transform: uppercase">{{nm.home}} <span style="color: {{accent}}">vs</span> {{nm.away}}</h2></template>
+<div style="margin: 22px auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 420px">
+<template data-for="nmCount" data-as="c"><div style="border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.4); padding: 10px 4px"><div style="font-family: Archivo; font-weight: 900; font-size: 30px; line-height: 1">{{c.v}}</div><div class="trk" style="margin-top: 4px; font-size: 10px; color: #A1A1AA">{{c.l}}</div></div></template>
+</div>
+<template data-if="hasNm"><p style="margin: 14px 0 0; color: #C4C4CC">{{nm.when}}</p></template>
+<div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px"><button class="wbtn" onClick="{{goLicences}}">Prendre sa licence</button><button class="obtn" onClick="{{goMatchs}}">Tous les matchs</button></div>
+</div>
+</section>
+
+
+<div style="background: {{accent}}; color: #0A0A0B; padding: 18px 0; overflow: hidden; white-space: nowrap; transform: rotate(-1.2deg); margin: -10px -20px 0">
+<div class="mband" style="display: inline-flex; gap: 48px; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 30px; text-transform: uppercase">
+<span>Allez l'ESPB ✦ Piriac, le port ✦ La Turballe, la pêche ✦ Saint-Molf, la terre ✦ Saison 2026-2027 ✦ Trois équipes leaders ✦</span><span>Allez l'ESPB ✦ Piriac, le port ✦ La Turballe, la pêche ✦ Saint-Molf, la terre ✦ Saison 2026-2027 ✦ Trois équipes leaders ✦</span>
+</div>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px">
+<h2 class="wipe" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(44px, 6vw, 76px); line-height: .9; text-transform: uppercase">Le week-end<br>de l'ESPB</h2>
+<button class="rb slideR" onClick="{{goMatchs}}" style="color: {{accent}}; font-weight: 600">Tout le programme →</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<template data-for="nextHome" data-as="n">
+<button class="rb lift rv" onClick="{{n.open}}" style="background: #151517; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="padding: 5px 12px; border-radius: 999px; background: rgba(242,194,48,.14); color: {{accent}}; font-size: 13px; font-weight: 700">{{n.cat}}</span><span style="font-size: 13px; color: #A1A1AA">{{n.comp}}</span></div>
+<strong style="font-size: 19px; line-height: 1.3">{{n.vs}}</strong><span style="font-size: 14px; color: #C4C4CC">{{n.date}}</span>
+</button>
+</template>
+</div>
+<h3 class="slideL" style="margin: 56px 0 18px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #A1A1AA">Derniers résultats</h3>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<template data-for="resHome" data-as="m">
+<button class="rb lift slideL" onClick="{{m.open}}" style="background: #151517; border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<span style="min-width: 70px; font-size: 14px; color: #A1A1AA">{{m.date}}</span><span style="min-width: 140px; font-size: 13px; font-weight: 700; text-transform: uppercase; color: {{accent}}">{{m.cat}} · {{m.comp}}</span>
+<span style="flex: 1 1 320px; font-size: 17px; font-weight: 600">{{m.home}} <span style="display: inline-block; margin: 0 10px; padding: 4px 12px; border-radius: 10px; background: #F5F5F7; color: #0A0A0B; font-family: Archivo; font-weight: 800">{{m.box}}</span> {{m.away}}</span>
+<span style="padding: 4px 12px; border-radius: 999px; background: {{m.rbg}}; color: {{m.rfg}}; font-size: 12px; font-weight: 700; text-transform: uppercase">{{m.res}}</span>
+</button>
+</template>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 90px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px">
+<h2 class="wipe" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(44px, 6vw, 76px); line-height: .9; text-transform: uppercase">Nos buteurs</h2>
+<button class="rb slideR" onClick="{{goButeurs}}" style="color: {{accent}}; font-weight: 600">Classement complet →</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: end">
+<template data-for="podiumHome" data-as="p">
+<button class="rb lift pop" onClick="{{goButeurs}}" style="border-radius: 24px; padding: 26px; background: {{p.bg}}; border: 1px solid {{p.border}}; min-height: {{p.h}}; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box">
+<span style="font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 48px; line-height: 1; color: {{p.rankCol}}">{{p.rank}}</span>
+<span><span class="cnt" style="--to: {{p.goals}}; display: block; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 84px; line-height: .85; color: {{p.numCol}}"></span><span class="trk" style="color: {{p.sub}}">buts · {{p.team}}</span><span style="display: block; margin-top: 10px; font-size: 22px; font-weight: 700; color: {{p.nameCol}}">{{p.name}}</span></span>
+</button>
+</template>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 100px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px">
+<h2 class="wipe" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(44px, 6vw, 76px); line-height: .9; text-transform: uppercase">Vie du club</h2>
+<button class="rb slideR" onClick="{{goActus}}" style="color: {{accent}}; font-weight: 600">Toutes les actus →</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px">
+<template data-for="newsHome" data-as="a">
+<button class="rb lift rv tilt" onClick="{{a.open}}" style="display: block; background: #151517; border: 1px solid rgba(255,255,255,.06); border-radius: 22px; overflow: hidden">
+<template data-if="a.hasImg"><img class="par" src="{{a.img}}" alt="" style="display: block; width: 100%; height: 220px; object-fit: cover; object-position: top"></template><template data-if="a.noImg"><div style="height: 220px; background: {{a.bg}}; display: flex; align-items: center; justify-content: center; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 40px; text-transform: uppercase; color: #fff; text-align: center; padding: 0 16px">{{a.tag}}</div></template>
+<div style="padding: 20px 22px"><p style="margin: 0; font-size: 13px; color: #A1A1AA">{{a.date}}</p><h3 style="margin: 8px 0 0; font-size: 19px; line-height: 1.3">{{a.title}}</h3></div>
+</button>
+</template>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 110px">
+<div class="rv" style="position: relative; overflow: hidden; border-radius: 28px; padding: 56px; background: radial-gradient(700px 400px at 85% 120%, rgba(242,194,48,.28), transparent 70%), #121214; border: 1px solid rgba(255,255,255,.08); display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 380px">
+<p class="trk" style="margin: 0; color: {{accent}}">Inscriptions ouvertes toute la saison</p>
+<h2 class="wipe" style="margin: 14px 0 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: .9; text-transform: uppercase">Ton club<br>t'attend</h2>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #D4D4D8">Trois communes, dix équipes et des éducateurs pour progresser à ton rythme. Que tu commences le foot ou que tu veuilles retrouver les terrains, l'ESPB t'accueille.</p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px"><button class="wbtn" onClick="{{goLicences}}">Je m'inscris</button><button class="obtn" onClick="{{goContact}}">Appeler un référent</button></div>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<div class="slideR" style="display: flex; gap: 18px; align-items: center; padding: 18px 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.03)"><span style="font-family: Archivo; font-weight: 900; font-size: 34px; color: {{accent}}">01</span><span><strong style="display: block; font-size: 17px">Choisis ta catégorie</strong><span style="color: #A1A1AA">De U6 aux vétérans, loisir ou féminines</span></span></div>
+<div class="slideR" style="display: flex; gap: 18px; align-items: center; padding: 18px 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.03)"><span style="font-family: Archivo; font-weight: 900; font-size: 34px; color: {{accent}}">02</span><span><strong style="display: block; font-size: 17px">Appelle le référent</strong><span style="color: #A1A1AA">Il t'indique les horaires d'entraînement</span></span></div>
+<div class="slideR" style="display: flex; gap: 18px; align-items: center; padding: 18px 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.03)"><span style="font-family: Archivo; font-weight: 900; font-size: 34px; color: {{accent}}">03</span><span><strong style="display: block; font-size: 17px">Récupère ta tenue</strong><span style="color: #A1A1AA">Survêtement offert aux nouveaux licenciés, sweat aux autres</span></span></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 70px 0; background: #111113; overflow: hidden">
+<p style="margin: 0 0 26px; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A1A1AA">Ils soutiennent l'ESPB</p>
+<div style="white-space: nowrap"><div style="display: inline-flex; gap: 14px; animation: marq 70s linear infinite">
+<template data-for="partnersLoop" data-as="p"><span style="display: inline-flex; align-items: center; padding: 16px 24px; border-radius: 14px; background: #1A1A1D; border: 1px solid rgba(255,255,255,.08); color: #D9D9DE; font-weight: 600">{{p}}</span></template>
+</div></div>
+<p style="margin: 28px 0 0; text-align: center"><button class="rb" onClick="{{goPartenaires}}" style="color: {{accent}}; font-weight: 600">Voir tous nos partenaires →</button></p>
+</section>
+</template>
+
+<template data-if="is.matchs">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Calendrier &amp; résultats</h1>
+<p class="up" style="margin: 16px 0 0; color: #A1A1AA; animation-delay: .1s">Données officielles du District de Loire-Atlantique. Cliquez sur un match pour voir le lieu, les buteurs et les cartons.</p>
+<div style="margin: 32px 0; display: flex; flex-wrap: wrap; gap: 10px">
+<template data-for="filters" data-as="f"><button class="btn" onClick="{{f.go}}" style="font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button></template>
+</div>
+<template data-for="groups" data-as="gr">
+<h2 style="margin: 40px 0 16px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #A1A1AA">{{gr.title}}</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<template data-for="gr.items" data-as="m">
+<article style="background: #151517; border: 1px solid {{m.border}}; border-radius: 16px; overflow: hidden; transition: border-color .3s">
+<button class="rb row" onClick="{{m.toggle}}" style="width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 16px 22px; box-sizing: border-box">
+<span style="min-width: 118px; font-size: 14px; color: #A1A1AA">{{m.date}}</span>
+<span style="min-width: 170px; font-size: 13px; font-weight: 700; text-transform: uppercase; color: {{accent}}">{{m.cat}} · {{m.comp}}</span>
+<span style="flex: 1 1 340px; font-size: 17px; font-weight: 600">{{m.home}} <span style="display: inline-block; margin: 0 10px; padding: 4px 12px; border-radius: 10px; background: {{m.sbg}}; color: {{m.sfg}}; font-family: Archivo; font-weight: 800">{{m.box}}</span> {{m.away}}</span>
+<span style="padding: 4px 12px; border-radius: 999px; background: {{m.rbg}}; color: {{m.rfg}}; font-size: 12px; font-weight: 700; text-transform: uppercase">{{m.res}}</span>
+<span style="font-size: 24px; color: {{accent}}; width: 18px; text-align: center">{{m.sign}}</span>
+</button>
+<template data-if="m.isOpen">
+<div class="up" style="padding: 4px 22px 22px; display: flex; flex-wrap: wrap; gap: 16px; animation-duration: .45s">
+<div style="flex: 1 1 280px; background: #0F0F11; border-radius: 14px; padding: 18px">
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A1A1AA">Lieu de la rencontre</p>
+<strong style="display: block; font-size: 18px">{{m.stade}}</strong><span style="display: block; margin-top: 4px; color: #C4C4CC">{{m.addr}}</span><span style="display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 8px; background: #1E1E21; font-size: 13px; color: #D9D9DE">{{m.surf}}</span>
+<p style="margin: 16px 0 0; font-size: 14px; color: #A1A1AA">{{m.full}}</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #A1A1AA">{{m.ref}}</p>
+<template data-if="m.hasStats"><div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><template data-for="m.stats" data-as="st"><div style="background: #1A1A1D; border-radius: 10px; padding: 10px; text-align: center"><div style="font-family: Archivo; font-weight: 900; font-size: 26px; color: {{accent}}">{{st.v}}</div><div style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #A1A1AA">{{st.l}}</div></div></template></div></template>
+</div>
+<div style="flex: 2 1 360px; background: #0F0F11; border-radius: 14px; padding: 18px">
+<p style="margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #A1A1AA">Faits de match</p>
+<div style="position: relative; padding-left: 4px"><template data-for="m.events" data-as="e"><div class="evt" style="display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; background: {{e.rowbg}}; animation-delay: {{e.d}}"><span style="width: 40px; font-family: Archivo; font-weight: 800; color: {{accent}}">{{e.min}}'</span><span style="flex: 0 0 26px; display: inline-flex; justify-content: center"><span style="width: {{e.iw}}; height: {{e.ih}}; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; background: {{e.ibg}}; color: {{e.ifg}}; transform: {{e.irot}}; box-shadow: 0 2px 8px rgba(0,0,0,.4)">{{e.icon}}</span></span><span style="flex: 1; min-width: 0"><strong>{{e.name}}</strong> <span style="color: #C4C4CC">{{e.what}}</span></span><span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: {{e.tcol}}; text-align: right">{{e.team}}</span></div></template></div>
+<template data-if="m.noEv"><p style="margin: 0; color: #A1A1AA">{{m.noEvTxt}}</p></template>
+</div>
+</div>
+</template>
+</article>
+</template>
+</div>
+</template>
+</section>
+</template>
+
+<template data-if="is.classements">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Classements</h1>
+<p class="up" style="margin: 16px 0 0; color: #A1A1AA; animation-delay: .1s">Classements officiels du District 44 au 4 décembre 2026.</p>
+<div style="margin: 32px 0; display: flex; flex-wrap: wrap; gap: 10px">
+<template data-for="tabs" data-as="t"><button class="btn" onClick="{{t.go}}" style="font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></template>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin-bottom: 18px"><h2 style="margin: 0; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 36px; text-transform: uppercase">{{cur.title}}</h2><span style="color: #A1A1AA">{{cur.sub}}</span></div>
+<div style="overflow-x: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.08)">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="background: #151517; color: #A1A1AA; font-size: 12px; letter-spacing: .1em; text-transform: uppercase"><th style="padding: 14px; text-align: left">Pl.</th><th style="padding: 14px; text-align: left">Équipe</th><th style="padding: 14px">Pts</th><th style="padding: 14px">J</th><th style="padding: 14px">G</th><th style="padding: 14px">N</th><th style="padding: 14px">P</th><th style="padding: 14px">Bp</th><th style="padding: 14px">Bc</th><th style="padding: 14px">Diff.</th><th style="padding: 14px; width: 160px"></th></tr></thead>
+<tbody>
+<template data-for="cur.rows" data-as="r">
+<tr class="row" style="border-top: 1px solid rgba(255,255,255,.06); background: {{r.bg}}; color: {{r.fg}}; text-align: center">
+<td style="padding: 13px 14px; text-align: left; font-family: Archivo; font-weight: 900; font-size: 18px">{{r.pl}}</td><td style="padding: 13px 14px; text-align: left; font-weight: {{r.fw}}">{{r.team}}</td><td style="padding: 13px 14px; font-family: Archivo; font-weight: 900; font-size: 18px">{{r.pts}}</td><td>{{r.j}}</td><td>{{r.g}}</td><td>{{r.n}}</td><td>{{r.p}}</td><td>{{r.bp}}</td><td>{{r.bc}}</td><td>{{r.diff}}</td>
+<td style="padding: 0 14px"><span style="display: block; height: 8px; border-radius: 999px; background: rgba(127,127,127,.2); overflow: hidden"><span class="bar" style="display: block; height: 100%; width: {{r.w}}; background: {{r.bar}}; animation-delay: {{r.delay}}"></span></span></td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+</section>
+</template>
+
+<template data-if="is.buteurs">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<p class="up trk" style="margin: 0; color: {{accent}}">Saison 2026 – 2027</p>
+<h1 class="up" style="margin: 12px 0 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase; animation-delay: .1s">Buteurs</h1>
+<div style="margin: 32px 0; display: flex; flex-wrap: wrap; gap: 10px">
+<template data-for="btabs" data-as="t"><button class="btn" onClick="{{t.go}}" style="font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></template>
+</div>
+<p style="margin: 0 0 28px; color: #A1A1AA">{{bcur.note}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: end; margin-bottom: 40px">
+<template data-for="bcur.podium" data-as="p">
+<div class="lift rv" style="border-radius: 24px; padding: 28px; background: {{p.bg}}; border: 1px solid {{p.border}}; min-height: {{p.h}}; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 56px; line-height: 1; color: {{p.rankCol}}">{{p.rank}}</span><span class="trk" style="color: {{p.sub}}">{{p.team}}</span></div>
+<div><div class="cnt" style="--to: {{p.goals}}; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 96px; line-height: .85; color: {{p.numCol}}"></div><div class="trk" style="color: {{p.sub}}">buts</div><h3 style="margin: 14px 0 4px; font-size: 24px; color: {{p.nameCol}}">{{p.name}}</h3></div>
+</div>
+</template>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template data-for="bcur.rows" data-as="r">
+<div class="rv" style="background: #151517; border: 1px solid {{r.border}}; border-radius: 14px; overflow: hidden; transition: border-color .3s">
+<button class="rb row" onClick="{{r.toggle}}" aria-label="Voir les matchs de {{r.name}}" style="width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 20px; box-sizing: border-box">
+<span style="width: 34px; font-family: Archivo; font-weight: 900; font-size: 20px; color: {{accent}}">{{r.rank}}</span>
+<strong style="flex: 1 1 200px; font-size: 17px">{{r.name}}</strong>
+<template data-if="r.hasBest"><span title="Meilleure série de matchs consécutifs avec au moins un but" style="display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: #A1A1AA; font-size: 12px; font-weight: 600">{{r.bestTxt}}</span></template>
+<template data-if="r.fire"><span title="{{r.streakTxt}}" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(255,122,26,.12); border: 1px solid rgba(255,122,26,.35); color: {{r.fireCol}}; font-weight: 800; font-size: 13px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" class="flame"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9z" fill="currentColor"></path></svg>{{r.cur}}</span></template>
+<span style="flex: 1 1 160px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden"><span class="bar" style="display: block; height: 100%; width: {{r.w}}; background: linear-gradient(90deg, #2F6FB8, #1E9B48, #F2C230)"></span></span>
+<span style="width: 48px; text-align: right; font-family: Archivo; font-weight: 900; font-size: 24px">{{r.goals}}</span>
+<span style="width: 18px; font-size: 22px; color: {{accent}}; text-align: center">{{r.sign}}</span>
+</button>
+<template data-if="r.isOpen">
+<div class="up" style="padding: 0 20px 18px 74px; animation-duration: .4s">
+<p style="margin: 0 0 6px; font-size: 13px; color: #A1A1AA">{{r.detail}}</p>
+<p style="margin: 0 0 12px; font-size: 13px; color: {{r.fireCol}}">{{r.streakTxt}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-for="r.matches" data-as="mm"><span class="evt" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #D4D4D8">{{mm.label}}<strong style="color: {{accent}}">{{mm.n}}</strong></span></template>
+<template data-if="r.hasMiss"><span style="display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.18); font-size: 13px; color: #A1A1AA">{{r.missTxt}}</span></template>
+</div>
+</div>
+</template>
+</div>
+</template>
+</div>
+</section>
+</template>
+
+<template data-if="is.equipes">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Nos équipes</h1>
+<p class="up" style="margin: 16px 0 40px; color: #A1A1AA; animation-delay: .1s">Saison 2026-2027. Cliquez sur une équipe engagée en championnat pour voir son classement.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px">
+<template data-for="teams" data-as="t">
+<button class="rb lift rv tilt" onClick="{{t.go}}" style="display: block; background: #151517; border: 1px solid rgba(255,255,255,.06); border-radius: 22px; overflow: hidden">
+<div style="height: 150px; background: {{t.bg}}; display: flex; align-items: end; justify-content: space-between; padding: 18px 20px; box-sizing: border-box"><span style="font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 56px; line-height: 1; color: rgba(255,255,255,.95)">{{t.tag}}</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 13px; font-weight: 700">{{t.rank}}</span></div>
+<div style="padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><div><h3 style="margin: 0; font-size: 20px">{{t.name}}</h3><p style="margin: 6px 0 0; font-size: 14px; color: #A1A1AA">{{t.sub}}</p><p style="margin: 6px 0 0; font-size: 13px; color: #C4C4CC">{{t.ref}}</p></div><span class="arrow" style="font-size: 24px; color: {{accent}}">→</span></div>
+</button>
+</template>
+</div>
+</section>
+</template>
+
+<template data-if="is.actus">
+<section style="max-width: 900px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0 0 40px; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Actualités</h1>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<template data-for="news" data-as="a">
+<article class="lift rv" style="background: #151517; border: 1px solid {{a.border}}; border-radius: 20px; overflow: hidden">
+<button class="rb" onClick="{{a.toggle}}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 18px">
+<template data-if="a.hasImg"><img src="{{a.img}}" alt="" style="flex: 0 0 88px; width: 88px; height: 88px; border-radius: 14px; object-fit: cover; object-position: top"></template><template data-if="a.noImg"><span style="flex: 0 0 88px; height: 88px; border-radius: 14px; background: {{a.bg}}; display: flex; align-items: center; justify-content: center; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: 15px; text-transform: uppercase; color: #fff; text-align: center; padding: 6px; box-sizing: border-box">{{a.tag}}</span></template>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: #A1A1AA">{{a.date}}</span><span style="display: block; margin-top: 6px; font-size: 20px; font-weight: 700; line-height: 1.3">{{a.title}}</span></span>
+<span style="font-size: 26px; color: {{accent}}">{{a.sign}}</span>
+</button>
+<template data-if="a.isOpen"><div class="up" style="padding: 0 24px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: start"><div style="flex: 2 1 300px; color: #D9D9DE; line-height: 1.65; white-space: pre-line">{{a.body}}</div><template data-if="a.hasImg"><button class="rb" onClick="{{a.zoom}}" aria-label="Agrandir le visuel" style="flex: 1 1 260px; max-width: 380px"><img src="{{a.img}}" alt="{{a.title}}" style="display: block; width: 100%; border-radius: 14px"></button></template></div></template>
+</article>
+</template>
+</div>
+</section>
+</template>
+
+<template data-if="is.club">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 60px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Le club</h1>
+<p class="up" style="margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: #D9D9DE; animation-delay: .1s">En 1995, les clubs de Piriac et de La Turballe s'unissent pour créer l'Entente Sportive Maritime. Avec l'arrivée de Saint-Molf, l'entente passe à trois communes et devient en 2025 l'Entente Sportive du Pays Blanc : un nouveau club aux nouvelles ambitions, présent sur tout le Pays Blanc.</p>
+<p class="up" style="margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: #D9D9DE; animation-delay: .2s">Le blason réunit l'ancre de la côte, les hermines bretonnes, le poisson et l'épi : la mer et la terre du Pays Blanc.</p>
+</div>
+<img class="up" src="img/logo.png" alt="Logo ESPB" style="flex: 1 1 260px; max-width: 340px; width: 100%; animation-delay: .2s">
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+<div style="background: #151517; border-radius: 22px; padding: 28px; border: 1px solid rgba(255,255,255,.06)">
+<h2 style="margin: 0 0 18px; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 30px; text-transform: uppercase">Bureau &amp; encadrement</h2>
+<template data-for="bureau" data-as="b"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: {{accent}}">{{b.role}}</span><strong>{{b.name}}</strong></span><a href="{{b.tel}}" style="align-self: center; font-weight: 600">{{b.phone}}</a></div></template>
+</div>
+<div style="background: #151517; border-radius: 22px; padding: 28px; border: 1px solid rgba(255,255,255,.06)">
+<h2 style="margin: 0 0 18px; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 30px; text-transform: uppercase">Référents jeunes</h2>
+<template data-for="referents" data-as="b"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)"><span><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: {{accent}}">{{b.role}}</span><strong>{{b.name}}</strong></span><a href="{{b.tel}}" style="align-self: center; font-weight: 600">{{b.phone}}</a></div></template>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 100px">
+<h2 style="margin: 0 0 24px; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 40px; text-transform: uppercase">Nos terrains</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px">
+<template data-for="stades" data-as="s"><div class="lift rv" style="border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 22px; background: linear-gradient(160deg, #1E1E21, #111113)"><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{accent}}">{{s.type}}</p><h3 style="margin: 10px 0 0; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 24px; text-transform: uppercase; line-height: 1">{{s.name}}</h3></div></template>
+</div>
+</section>
+</template>
+
+<template data-if="is.licences">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Licences 2026-27</h1>
+<p class="up" style="margin: 16px 0 40px; color: #A1A1AA; animation-delay: .1s">Nouveau club, nouvelles ambitions ! Garçons et filles, de U6 aux vétérans.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<template data-for="tarifs" data-as="t"><div class="lift rv" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #151517; border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 18px 24px"><span><strong style="font-size: 19px">{{t.cat}}</strong><span style="display: block; font-size: 14px; color: #A1A1AA">{{t.note}}</span></span><span style="font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 40px; color: {{accent}}">{{t.price}}</span></div></template>
+<div style="margin-top: 6px; padding: 18px 24px; border-radius: 16px; background: {{accent}}; color: #0A0A0B; font-weight: 700; font-size: 17px">Remise de 10 % sur la totalité à partir de 2 licences</div>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F5F5F7; color: #0A0A0B; border-radius: 22px; padding: 28px"><h2 style="margin: 0 0 14px; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 28px; text-transform: uppercase">Pièce offerte avec la licence joueur</h2><p style="margin: 0 0 8px"><strong>Nouveau licencié :</strong> survêtement complet (haut et bas)</p><p style="margin: 0"><strong>Licencié :</strong> sweat d'entraînement</p></div>
+<div style="background: #151517; border-radius: 22px; padding: 28px; border: 1px solid rgba(255,255,255,.06)"><h2 style="margin: 0 0 10px; font-size: 20px">Comment s'inscrire ?</h2><p style="margin: 0 0 16px; color: #C4C4CC; line-height: 1.6">Contactez le référent de la catégorie de votre enfant, ou le bureau pour les seniors.</p><button class="btn" onClick="{{goContact}}" style="font: inherit; border: 0; background: {{accent}}; color: #0A0A0B; font-weight: 700; padding: 14px 24px; border-radius: 999px">Voir les contacts</button></div>
+<button class="rb lift rv" onClick="{{zoomLic}}" aria-label="Agrandir l'affiche des licences" style="border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.08)"><img src="img/licences.jpg" alt="Affiche licences 2026-27" style="display: block; width: 100%"></button>
+</div>
+</div>
+</section>
+</template>
+
+<template data-if="is.partenaires">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Nos partenaires</h1>
+<p class="up" style="margin: 16px 0 40px; color: #A1A1AA; animation-delay: .1s">Merci aux {{partnerCount}} entreprises qui soutiennent l'ESPB.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+<template data-for="partners" data-as="p"><div class="lift rv" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 90px; padding: 14px; border-radius: 16px; background: #151517; border: 1px solid rgba(255,255,255,.08); font-weight: 600; color: #E4E4E7">{{p}}</div></template>
+</div>
+<div style="margin-top: 40px; padding: 32px; border-radius: 22px; background: {{accent}}; color: #0A0A0B; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px"><h2 style="margin: 0; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 34px; text-transform: uppercase">Devenez partenaire</h2><button class="btn" onClick="{{goContact}}" style="font: inherit; border: 0; background: #0A0A0B; color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 999px">Contacter le club</button></div>
+</section>
+</template>
+
+<template data-if="is.boutique">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Boutique ESPB</h1>
+<p class="up" style="margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: #D9D9DE; animation-delay: .1s">Survêtements, sweats et tenues aux couleurs noir et or du club, pour les petits comme pour les grands licenciés. Une bonne idée cadeau !</p>
+<div class="up" style="margin-top: 28px; padding: 22px 24px; border-radius: 18px; background: #151517; border: 1px solid rgba(242,194,48,.35); animation-delay: .2s"><strong style="color: {{accent}}">Offre de Noël</strong><p style="margin: 8px 0 0; color: #C4C4CC">Commandes jusqu'au 25 novembre pour être livré à temps pour Noël.</p></div>
+<a class="btn" href="https://app.grinta.eu/football-entente-sportive-du-pays-blanc" style="display: inline-block; margin-top: 28px; background: {{accent}}; color: #0A0A0B; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 999px">Commander en ligne</a>
+</div>
+<button class="rb lift rv" onClick="{{zoomBoutique}}" aria-label="Agrandir le visuel de la boutique" style="flex: 1 1 320px; max-width: 460px; border-radius: 22px; overflow: hidden"><img src="img/boutique.jpg" alt="Produits de la boutique ESPB" style="display: block; width: 100%"></button>
+</section>
+</template>
+
+<template data-if="is.contact">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Contact</h1>
+<p class="up" style="margin: 16px 0 40px; color: #A1A1AA; animation-delay: .1s">Une question sur une licence, un match ou un partenariat ? Appelez la bonne personne.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<template data-for="contacts" data-as="b"><a class="lift rv" href="{{b.tel}}" style="display: block; text-decoration: none; color: #F5F5F7; background: #151517; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 22px"><span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: {{accent}}">{{b.role}}</span><strong style="display: block; margin-top: 8px; font-size: 19px">{{b.name}}</strong><span style="display: block; margin-top: 10px; font-family: Archivo; font-weight: 800; font-size: 22px">{{b.phone}}</span></a></template>
+</div>
+</section>
+</template>
+
+<template data-if="is.documents">
+<section style="max-width: 1000px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Documents</h1>
+<p class="up" style="margin: 16px 0 36px; color: #A1A1AA; animation-delay: .1s">Licences, convocations, règlements et comptes rendus du club.</p>
+<template data-if="noDocs"><p style="padding: 36px; border: 1px dashed rgba(255,255,255,.15); border-radius: 18px; text-align: center; color: #A1A1AA">Aucun document publié pour l'instant.</p></template>
+<template data-for="docGroups" data-as="g">
+<h2 style="margin: 28px 0 12px; font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 28px; text-transform: uppercase">{{g.cat}}</h2>
+<template data-for="g.items" data-as="d"><a class="lift rv" href="{{d.url}}" style="display: flex; align-items: center; gap: 16px; margin-bottom: 10px; padding: 16px 20px; border-radius: 16px; background: #151517; border: 1px solid rgba(255,255,255,.08); text-decoration: none; color: #F5F5F7"><span style="flex: none; width: 46px; height: 46px; border-radius: 12px; background: rgba(242,194,48,.12); color: {{accent}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{d.kind}}</span><span style="flex: 1"><strong style="display: block; font-size: 17px">{{d.title}}</strong><span style="font-size: 14px; color: #A1A1AA">{{d.body}}</span></span><span style="color: {{accent}}; font-weight: 700">Ouvrir</span></a></template>
+</template>
+</section>
+</template>
+
+<template data-if="is.medias">
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 100px">
+<h1 class="up" style="margin: 0; font-family: Archivo; font-stretch: 75%; font-weight: 900; font-size: clamp(52px, 8vw, 104px); line-height: .9; text-transform: uppercase">Médias</h1>
+<p class="up" style="margin: 16px 0 40px; color: #A1A1AA; animation-delay: .1s">Les affiches et photos publiées par le club. Cliquez pour agrandir.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px">
+<template data-for="gallery" data-as="v"><button class="rb lift rv tilt" onClick="{{v.zoom}}" style="display: block; background: #151517; border: 1px solid rgba(255,255,255,.06); border-radius: 18px; overflow: hidden"><img class="par" src="{{v.img}}" alt="{{v.title}}" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"><span style="display: block; padding: 14px 16px"><span style="display: block; font-size: 12px; color: #A1A1AA">{{v.date}}</span><strong style="display: block; margin-top: 4px">{{v.title}}</strong></span></button></template>
+</div>
+</section>
+</template>
+
+<footer style="background: #0A0A0B; border-top: 1px solid rgba(255,255,255,.08); padding: 64px 24px 36px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+<div><img src="img/logo.png" alt="Logo ESPB" style="display: block; width: 84px; height: 84px; object-fit: contain; margin-bottom: 12px"><strong style="font-family: Archivo; font-stretch: 80%; font-weight: 900; font-size: 22px; text-transform: uppercase">ES Pays Blanc</strong><p style="margin: 10px 0 0; color: #A1A1AA; line-height: 1.6">Piriac-sur-Mer · La Turballe · Saint-Molf</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #A1A1AA">Saison</h3><div style="display: flex; flex-direction: column; gap: 8px"><button class="rb" onClick="{{goMatchs}}">Calendrier &amp; résultats</button><button class="rb" onClick="{{goClassements}}">Classements</button><button class="rb" onClick="{{goButeurs}}">Buteurs</button><button class="rb" onClick="{{goEquipes}}">Équipes</button><button class="rb" onClick="{{goLicences}}">Licences</button></div></div>
+<div><h3 style="margin: 0 0 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #A1A1AA">Club</h3><div style="display: flex; flex-direction: column; gap: 8px"><button class="rb" onClick="{{goClub}}">Le club</button><button class="rb" onClick="{{goActus}}">Actualités</button><button class="rb" onClick="{{goMedias}}">Médias</button><button class="rb" onClick="{{goDocuments}}">Documents</button><button class="rb" onClick="{{goPartenaires}}">Partenaires</button><button class="rb" onClick="{{goBoutique}}">Boutique</button><button class="rb" onClick="{{goContact}}">Contact</button></div></div>
+<div><h3 style="margin: 0 0 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #A1A1AA">Réseaux</h3><p style="margin: 0; line-height: 1.9"><a href="https://www.instagram.com/espaysblanc/">Instagram @espaysblanc</a><br><a href="https://www.facebook.com/profile.php?id=61578558906227">Facebook ES Pays Blanc</a></p></div>
+</div>
+<p style="max-width: 1240px; margin: 48px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #8A8A93">© 2026 Entente Sportive du Pays Blanc · Résultats et classements : District de Loire-Atlantique</p>
+</footer>
+<template data-if="zoomOn"><div style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.88); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box"><button class="rb" onClick="{{closeZoom}}" aria-label="Fermer" style="position: absolute; inset: 0"></button><img class="up" src="{{zoomImg}}" alt="" style="position: relative; max-width: min(92vw, 900px); max-height: 90vh; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation-duration: .35s"><button class="btn" onClick="{{closeZoom}}" aria-label="Fermer" style="position: absolute; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #F5F5F7; color: #0A0A0B; font-size: 22px; font-weight: 700">×</button></div></template>
+</div>
+</template>
+
+<script>
+/* Mini moteur de rendu : lit le gabarit <template id="tpl"> (boucles data-for, conditions data-if,
+   valeurs {{chemin}}) et met à jour la page sans tout reconstruire. */
+(function () {
+  const HTML_NS = 'http://www.w3.org/1999/xhtml';
+  let uidSeq = 0;
+  function tag(node) {
+    node._u = ++uidSeq;
+    const kids = node.nodeName === 'TEMPLATE' ? node.content.childNodes : node.childNodes;
+    for (const k of kids) if (k.nodeType === 1) tag(k);
+  }
+  function resolve(expr, scope) {
+    expr = String(expr).trim().replace(/^\{\{\s*|\s*\}\}$/g, '');
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    const parts = expr.split('.');
+    let v = scope[parts[0]];
+    for (let i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+    return v;
+  }
+  function interp(str, scope) {
+    if (str.indexOf('{{') < 0) return str;
+    return str.replace(/\{\{([^}]*)\}\}/g, (m, e) => { const v = resolve(e, scope); return v == null || v === false ? '' : String(v); });
+  }
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.push({ x: interp(node.data, scope) }); return; }
+    if (node.nodeType !== 1) return;
+    if (node.nodeName === 'TEMPLATE') {
+      const kids = node.content.childNodes;
+      if (node.hasAttribute('data-for')) {
+        const list = resolve(node.getAttribute('data-for'), scope) || [];
+        const as = node.getAttribute('data-as') || 'item';
+        for (let i = 0; i < list.length; i++) { const s = Object.create(scope); s[as] = list[i]; for (const k of kids) build(k, s, out); }
+      } else if (node.hasAttribute('data-if')) {
+        if (resolve(node.getAttribute('data-if'), scope)) for (const k of kids) build(k, scope, out);
+      }
+      return;
+    }
+    const v = { t: node.localName, ns: node.namespaceURI, u: node._u, a: {}, on: null, c: [] };
+    for (const at of node.attributes) {
+      if (at.name.indexOf('hint-') === 0) continue;
+      if (at.name === 'onclick') { const f = resolve(at.value, scope); v.on = typeof f === 'function' ? f : null; continue; }
+      v.a[at.name] = interp(at.value, scope);
+    }
+    for (const k of node.childNodes) build(k, scope, v.c);
+    out.push(v);
+  }
+  function same(k, v) { return k && (v.x !== undefined ? k.nodeType === 3 : (k.nodeType === 1 && k._u === v.u)); }
+  function create(v) {
+    if (v.x !== undefined) return document.createTextNode(v.x);
+    const el = v.ns && v.ns !== HTML_NS ? document.createElementNS(v.ns, v.t) : document.createElement(v.t);
+    el._u = v.u; el._a = {};
+    update(el, v);
+    return el;
+  }
+  function update(el, v) {
+    if (v.x !== undefined) { if (el.data !== v.x) el.data = v.x; return; }
+    const old = el._a;
+    for (const n in v.a) if (old[n] !== v.a[n]) { try { el.setAttribute(n, v.a[n]); } catch (e) {} }
+    for (const n in old) if (!(n in v.a)) el.removeAttribute(n);
+    el._a = v.a;
+    el._on = v.on;
+    if (v.on && !el._l) { el._l = true; el.addEventListener('click', (e) => { if (el._on) el._on(e); }); }
+    patch(el, v.c);
+  }
+  function patch(el, vs) {
+    const kids = el.childNodes;
+    for (let i = 0; i < vs.length; i++) {
+      const v = vs[i];
+      let k = kids[i];
+      if (!same(k, v)) {
+        if (k && same(kids[i + 1], v)) { el.removeChild(k); k = kids[i]; }
+        else { el.insertBefore(create(v), k || null); continue; }
+      }
+      update(k, v);
+    }
+    while (kids.length > vs.length) el.removeChild(el.lastChild);
+  }
+
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; this._q = false; }
+    setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); if (this._mounted && !this._q) { this._q = true; requestAnimationFrame(() => { this._q = false; this._render(); }); } }
+    _render() {
+      let vals;
+      try { vals = this.renderVals() || {}; } catch (e) { console.error(e); return; }
+      const out = [];
+      for (const k of this._tpl.content.childNodes) build(k, vals, out);
+      patch(this._root, out);
+    }
+    mount(root, tpl) {
+      this._root = root; this._tpl = tpl; tag(tpl);
+      this._render(); this._mounted = true;
+      if (this.componentDidMount) this.componentDidMount();
+    }
+  }
+  window.DCLogic = DCLogic;
+})();
+
+</script>
+<script>
+/* Données du site : scores du District (data/district.json, mis à jour toutes les 10 minutes)
+   et publications de l'Espace club (Supabase, en direct). */
+(function () {
+  const CFG = window.ESPB_CONFIG || {};
+  let sb = null;
+  try { if (CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase) sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: false } }); } catch (e) {}
+  if (CFG.goatcounter) {
+    const g = document.createElement('script');
+    g.async = true; g.src = 'https://gc.zgo.at/count.js';
+    g.setAttribute('data-goatcounter', 'https://' + CFG.goatcounter + '.goatcounter.com/count');
+    document.head.appendChild(g);
+  }
+  let posts = [], docs = [];
+  const pub = (path) => (sb && path ? sb.storage.from('media').getPublicUrl(path).data.publicUrl : '');
+  window.ESPB_LIVE = () => ({
+    posts: posts.map((p) => ({ id: p.id, title: p.title, category: p.category, date: p.date_text, place: p.place, body: p.body, imageId: pub(p.image_path), createdAt: Date.parse(p.created_at) })),
+    docs: docs.map((d) => ({ id: d.id, title: d.title, category: d.category, body: d.body, fileId: pub(d.file_path), contentType: d.content_type, createdAt: Date.parse(d.created_at) }))
+  });
+  async function loadDistrict() {
+    try { const r = await fetch('data/district.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) window.ESPB_DATA = await r.json(); } catch (e) {}
+  }
+  async function loadClub() {
+    if (!sb) return;
+    try {
+      const [a, b, c] = await Promise.all([
+        sb.from('posts').select('*').order('created_at', { ascending: false }).limit(60),
+        sb.from('docs').select('*').order('created_at', { ascending: false }).limit(200),
+        sb.from('buteurs').select('*').order('goals', { ascending: false })
+      ]);
+      if (!a.error) posts = a.data || [];
+      if (!b.error) docs = b.data || [];
+      if (!c.error && c.data && c.data.length) window.ESPB_BUTEURS = c.data.map((x) => [x.name, x.goals, x.detail || '', x.team]);
+    } catch (e) {}
+  }
+  const refresh = () => { if (window.ESPB_APP) window.ESPB_APP.setState({ live: Date.now() }); };
+  window.ESPB_START = async (mount) => {
+    await Promise.all([loadDistrict(), loadClub()]);
+    mount();
+    setInterval(async () => { await Promise.all([loadDistrict(), loadClub()]); refresh(); }, 60000);
+    if (sb && sb.channel) {
+      try { sb.channel('site').on('postgres_changes', { event: '*', schema: 'public' }, async () => { await loadClub(); refresh(); }).subscribe(); } catch (e) {}
+    }
+  };
+})();
+</script>
+<script>
+// ===== SITE : logique d’affichage (les données viennent de data/district.json et de Supabase) =====
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    if (this.props.showIntro === false) { this.setState({ introDone: true }); return; }
+    let p = 0;
+    this.li = setInterval(() => { p = Math.min(100, p + 2 + Math.floor(Math.random() * 3)); this.setState({ pct: p }); if (p >= 100) { clearInterval(this.li); this.lo = setTimeout(() => { this.setState({ introOut: true }); this.ld = setTimeout(() => this.setState({ introDone: true }), 950); }, 350); } }, 45);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearInterval(this.li); clearTimeout(this.lo); clearTimeout(this.ld); }
+  go(page, extra) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/' + page, title: page }); } catch (e) {}  this.setState(Object.assign({ page, zoom: null, menu: false }, extra || {})); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+  renderVals() {
+    const S = this.state || {};
+    const D = window.ESPB_DATA || { VEN: {}, PL: [], MD: [], T: {}, SEN: [], SM: [] };
+    const accent = this.props.accent ?? '#F2C230';
+    const page = S.page || 'home';
+    const D0 = window.ESPB_DATA || { MD: [] }; const nx = (D0.MD || []).filter((m) => m[1] === 'a' && m[9] === 'U' && Date.parse(m[13]) > Date.now() - 2 * 3600e3).sort((x, y) => Date.parse(x[13]) - Date.parse(y[13]))[0]; const target = nx ? Date.parse(nx[13]) : 0;
+    const d = Math.max(0, Math.floor(((isNaN(target) ? 0 : target) - (S.now || Date.now())) / 1000));
+    const pad = (n) => String(n).padStart(2, '0');
+    const g = (p, extra) => () => this.go(p, extra);
+    const zoomTo = (img) => () => this.setState({ zoom: img });
+    const B = (u) => u;
+    const IMG = { belote: 'img/belote.jpg', boutique: 'img/boutique.jpg', tombola: 'img/tombola.jpg', stage: 'img/stage.jpg', leaf: 'img/feuille.jpg', d3: 'img/groupe-d3.jpg', lic: 'img/licences.jpg' };
+    const pages = ['home', 'matchs', 'classements', 'buteurs', 'equipes', 'actus', 'medias', 'documents', 'club', 'licences', 'partenaires', 'boutique', 'contact'];
+    const is = {}; pages.forEach((p) => { is[p] = page === p; });
+    const navDef = [['Accueil', 'home'], ['Matchs', 'matchs'], ['Classements', 'classements'], ['Buteurs', 'buteurs'], ['Équipes', 'equipes'], ['Actus', 'actus'], ['Médias', 'medias'], ['Documents', 'documents'], ['Club', 'club'], ['Licences', 'licences'], ['Partenaires', 'partenaires'], ['Boutique', 'boutique'], ['Contact', 'contact']];
+    const nav = navDef.map((n) => ({ label: n[0], go: g(n[1]), color: page === n[1] ? accent : '#D9D9DE', line: page === n[1] ? accent : 'transparent' }));
+
+    const VEN = D.VEN;
+    const CAT = { a: 'Seniors', b: 'ESPB 2', u18: 'U18', u15: 'U15', u12: 'U12', u11: 'U11', u10: 'U10' };
+    
+    const PL = D.PL;
+    // id, team, date, time, comp, full competition, home, away, score|null, result V/N/D/U(à venir)/R(reporté), venue, events
+    const MD = D.MD;
+    const RES = { V: ['Victoire', '#173A24', '#8EE3A8'], N: ['Nul', '#2E2E33', '#D9D9DE'], D: ['Défaite', '#3A1D1D', '#FFB4A8'], U: ['À venir', 'rgba(242,194,48,.14)', accent], R: ['Reporté', '#3A1D1D', '#FFB4A8'], X: ['Score non publié', '#2E2E33', '#A1A1AA'] };
+    const sel = S.sel;
+    const matches = MD.map((m) => { if (m[9] === 'U' && m[13] && Date.parse(m[13]) < Date.now() - 6 * 3600e3) m = m.slice(0, 8).concat(['–', 'X'], m.slice(10));
+      const v = VEN[m[10]] || ['', '', ''];
+      const played = !!m[8];
+      const tc = (x) => x.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (a, b, c) => b + c.toUpperCase());
+      const ours = m[6].indexOf('ESPB') === 0 ? m[6] : m[7]; const theirs = m[6].indexOf('ESPB') === 0 ? m[7] : m[6];
+      const EVT = { B: ['B', accent, '#0A0A0B', 'But'], C: ['⇄', '#2F6FB8', '#FFFFFF', 'Changement'], J: ['', '#F2C230', '#0A0A0B', 'Carton jaune'], R: ['', '#E5484D', '#FFFFFF', 'Carton rouge'], W: ['', '#F5F5F7', '#0A0A0B', 'Carton blanc · exclusion temporaire'] };
+      const events = m[11] ? m[11].split(';').map((e) => { const x = e.split('|'); const mine = x[2] === 'E'; const T = EVT[x[1]]; const card = 'JRW'.indexOf(x[1]) >= 0; let name = tc(x[3]); let what = T[3]; if (x[1] === 'C') { const io = x[3].split('>'); name = tc(io[0]).replace('Anonyme', 'Joueur non renseigné'); what = 'remplace ' + tc(io[1] || '').replace('Anonyme', 'joueur non renseigné'); } return { min: x[0], name, what, team: mine ? ours : theirs, icon: T[0], ibg: T[1], ifg: T[2], iw: card ? '15px' : '24px', ih: card ? '20px' : '24px', irot: card ? 'rotate(8deg)' : 'none', side: mine ? 'flex-start' : 'flex-end', rowbg: mine ? 'rgba(242,194,48,.06)' : 'transparent', tcol: mine ? accent : '#A1A1AA' }; }).map((e, k) => Object.assign(e, { d: (k * 0.05) + 's' })) : [];
+      const stats = [['Buts', m[11] ? m[11].split(';').filter((e) => e.split('|')[1] === 'B').length : 0], ['Cartons', m[11] ? m[11].split(';').filter((e) => 'JRW'.indexOf(e.split('|')[1]) >= 0).length : 0], ['Changements', m[11] ? m[11].split(';').filter((e) => e.split('|')[1] === 'C').length : 0]].map((z) => ({ l: z[0], v: z[1] }));
+      const r = RES[m[9]];
+      return { iso: m[13] || '', id: m[0], team: m[1], cat: CAT[m[1]], date: m[2] + ' · ' + m[3], comp: m[4], full: m[5], home: m[6], away: m[7], box: played ? m[8] : (m[9] === 'R' ? '–' : m[3]), sbg: played ? '#F5F5F7' : 'rgba(255,255,255,.08)', sfg: played ? '#0A0A0B' : '#F5F5F7', res: r[0], rbg: r[1], rfg: r[2], played, late: m[9] === 'R', stade: v[0], addr: v[1], surf: v[2], events, stats, hasStats: events.length > 0, ref: m[12] ? 'Arbitre central : ' + m[12] : '', noEv: events.length === 0, noEvTxt: played ? 'Aucun fait de match (but, carton, changement) renseigné sur la feuille de match du District.' : (m[9] === 'R' ? 'Match reporté, nouvelle date à venir.' : 'Match à venir : les buteurs et cartons apparaîtront après la rencontre.'), isOpen: sel === m[0], sign: sel === m[0] ? '−' : '+', border: sel === m[0] ? 'rgba(242,194,48,.6)' : 'rgba(255,255,255,.07)', toggle: () => this.setState({ sel: sel === m[0] ? null : m[0] }), open: g('matchs', { sel: m[0], mf: 'all' }) };
+    });
+    const plateaux = PL.map((m) => { const v = VEN[m[4]] || ['', '', '']; if (!m[6] && m[7] && Date.parse(m[7]) + 3 * 3600e3 < Date.now()) m = m.slice(0, 6).concat([true, m[7]]); return { iso: m[7] || '', id: m[0], team: m[1], cat: CAT[m[1]], date: m[2] + ' · ' + m[3], comp: 'Plateau', full: 'Plateau à 4 équipes avec ' + m[5] + '.', home: 'Plateau ' + CAT[m[1]], away: '· ' + m[5], box: '4 éq.', sbg: 'rgba(255,255,255,.08)', sfg: '#F5F5F7', res: m[6] ? 'Joué' : 'À venir', rbg: m[6] ? '#1E2A3A' : 'rgba(242,194,48,.14)', rfg: m[6] ? '#9CC3F0' : accent, played: m[6], plateau: true, late: false, stade: v[0], addr: v[1], surf: v[2], events: [], stats: [], hasStats: false, ref: '', noEv: true, noEvTxt: 'Football d\u2019animation : la FFF ne publie ni score ni classement pour les U10 et U11. Le plaisir de jouer avant tout !', isOpen: sel === m[0], sign: sel === m[0] ? '−' : '+', border: sel === m[0] ? 'rgba(242,194,48,.6)' : 'rgba(255,255,255,.07)', toggle: () => this.setState({ sel: sel === m[0] ? null : m[0] }), open: g('matchs', { sel: m[0], mf: 'all' }) }; });
+    const key = (x) => Date.parse(x.iso) || 0;
+    const upcoming = matches.concat(plateaux).filter((m) => !m.played).sort((a, b) => key(a) - key(b));
+    const results = matches.concat(plateaux).filter((m) => m.played).sort((a, b) => key(b) - key(a));
+    const mf = S.mf || 'all';
+    const fDef = [['Toutes', 'all'], ['Seniors', 'a'], ['ESPB 2', 'b'], ['U18', 'u18'], ['U15', 'u15'], ['U12', 'u12'], ['U11', 'u11'], ['U10', 'u10']];
+    const filters = fDef.map((f) => ({ label: f[0], go: () => this.setState({ mf: f[1] }), bg: mf === f[1] ? accent : 'transparent', fg: mf === f[1] ? '#0A0A0B' : '#D9D9DE', border: mf === f[1] ? accent : 'rgba(255,255,255,.2)' }));
+    const keep = (m) => mf === 'all' || m.team === mf;
+    const groups = [{ title: 'À venir', items: upcoming.filter(keep) }, { title: 'Derniers résultats', items: results.filter(keep) }].filter((x) => x.items.length);
+
+    const T = D.T;
+    const team = T[S.team] ? S.team : 'a';
+    const raw = T[team][2].split(';').map((l) => l.split('|'));
+    const maxP = Math.max(1, ...raw.map((r) => +r[1]));
+    const cur = { title: T[team][0], sub: T[team][1], rows: raw.map((r, i) => { const me = /PAYS BLANC/.test(r[0]); return { pl: i + 1, team: r[0], pts: r[1], j: r[2], g: r[3], n: r[4], p: r[5], bp: r[6], bc: r[7], diff: +r[8] > 0 ? '+' + r[8] : r[8], w: Math.round(+r[1] / maxP * 100) + '%', delay: (i * 0.06) + 's', bg: me ? accent : 'transparent', fg: me ? '#0A0A0B' : '#E4E4E7', fw: me ? 800 : 500, bar: me ? '#0A0A0B' : '#71717A' }; }) };
+    const tabs = Object.keys(T).map((k) => ({ label: T[k][0], go: () => this.setState({ team: k }), bg: team === k ? accent : 'transparent', fg: team === k ? '#0A0A0B' : '#D9D9DE', border: team === k ? accent : 'rgba(255,255,255,.2)' }));
+    const rankOf = (k) => { const rows = T[k][2].split(';'); const i = rows.findIndex((l) => /PAYS BLANC/.test(l)); return (i + 1) + (i === 0 ? 'er' : 'e') + ' / ' + rows.length; };
+
+    const people = {
+      pres: ['Président', 'Rodney Bernard', '07 67 11 45 70'], vice: ['Vice-président', 'Joël Guimard', '06 32 34 91 72'],
+      tech: ['Resp. technique jeunes', 'Franck Casalis', '07 61 60 30 36'], com: ['Resp. commission technique jeunes', 'David Le Berd', '06 16 76 46 07'],
+      app: ['Apprenti éducateur', 'Maël Catroux', '06 10 31 07 11'],
+      r1: ['U6 / U7 / U8 / U9', 'Maël Catroux', '06 10 31 07 11'], r2: ['U10 / U11 / U12', 'Maxime Pourias', '06 81 00 44 08'],
+      r3: ['U14 / U15', 'Vincent Le Goff', '06 64 77 45 94'], r4: ['U16 / U17 / U18', 'Omar Chamkhi', '06 71 49 14 25']
+    };
+    const P = (k) => ({ role: people[k][0], name: people[k][1], phone: people[k][2], tel: 'tel:' + people[k][2].replace(/ /g, '') });
+
+    const teamsDef = [
+      ['D3', 'Seniors – ESPB', 'Départemental 3', 'a', 'linear-gradient(135deg,#F2C230,#6B5A10)', 'Contact : bureau du club'],
+      ['D4', 'Seniors – ESPB 2', 'Départemental 4', 'b', 'linear-gradient(135deg,#3A3A40,#0A0A0B)', 'Contact : bureau du club'],
+      ['U18', 'U18', 'Départemental 2', 'u18', 'linear-gradient(135deg,#2F6FB8,#0E2340)', 'Référent U16-U18 : Omar Chamkhi'],
+      ['U15', 'U15', 'Départemental 3', 'u15', 'linear-gradient(135deg,#1E9B48,#0B3519)', 'Référent U14-U15 : Vincent Le Goff'],
+      ['U12', 'U12', 'Départemental 1', 'u12', 'linear-gradient(135deg,#B8862F,#2A1E08)', 'Référent U10-U12 : Maxime Pourias'],
+      ['U10–U11', 'Préformation', 'Plateaux U10 et U11', null, 'linear-gradient(135deg,#8A6A1E,#1E1E21)', 'Référent U10-U12 : Maxime Pourias'],
+      ['U6–U9', 'École de foot', 'Plateaux U7 et U9', null, 'linear-gradient(135deg,#8A8A93,#2E2E33)', 'Référent U6-U9 : Maël Catroux'],
+      ['VÉT.', 'Vétérans', 'Championnat vétérans District 44', null, 'linear-gradient(135deg,#5A5A62,#151517)', 'Contact : bureau du club'],
+      ['LOISIR', 'Section loisir', 'Nouvelle section 2026-2027', null, 'linear-gradient(135deg,#2F6FB8,#1E9B48)', 'Contact : bureau du club'],
+      ['GFP44', 'Féminines', 'Groupement féminin GFP44', null, 'linear-gradient(135deg,#E0569B,#3A0F24)', 'Contact : bureau du club']
+    ];
+    const teams = teamsDef.map((t) => ({ tag: t[0], name: t[1], sub: t[2], bg: t[4], ref: t[5], rank: t[3] ? rankOf(t[3]) : 'Saison 26-27', go: t[3] ? g('classements', { team: t[3] }) : g('contact') }));
+
+    const newsStatic = [
+      ['palets', 'Agenda', 'Samedi 19 déc. 2026', 'Tournoi de palets', 'linear-gradient(135deg,#F2C230,#6B5A10)', 'Le samedi 19 décembre 2026, toute la journée.\nSalle de Kerdinio, Piriac-sur-Mer.\nVenez nombreux soutenir le club !', null],
+      ['noel', 'Boutique', '4 nov. 2026', 'Boutique : offre de Noël !', 'linear-gradient(135deg,#2F6FB8,#0E2340)', 'Découvrez l’offre de Noël de la boutique en ligne du club, disponible jusqu’au 25 novembre pour être livré à temps.\nUne bonne idée cadeau pour nos petits ou grands licenciés : parkas, sweats, vestes, polos, survêtements et sacs Kappa aux couleurs de l’ESPB.', 'boutique'],
+      ['belote', 'Belote', '5 nov. 2026', 'Concours de belote du 14 novembre', 'linear-gradient(135deg,#1E9B48,#0B3519)', 'Samedi 14 novembre à 19h, début du jeu à 20h.\nSalle de Kerhuel, La Turballe. Bar et restauration sur place.\n14 € par équipe, 4 parties de 12 tours, un lot pour chaque participant.', 'belote'],
+      ['rose', 'Octobre Rose', '20 oct. 2026', 'Tombola Octobre Rose', 'linear-gradient(135deg,#E0569B,#5A1236)', 'Soutenons la lutte contre le cancer du sein, en partenariat avec l’association Madame S.\nTicket à 2 €, un seul super lot à gagner : panier garni, panier de fruits du magasin Le Potager, coupe homme au salon d’Amélie, bon d’achat Intersport de 100 €, bon d’achat de 55 € au Coin Beauté Bio et 6 livres de la Librairie de Guérande.\nTirage à la mi-temps du match de Gambardella ESPB – St Nazaire, samedi 24 octobre au stade Joseph Anceaux. Les bénéfices reviennent à l’association.', 'tombola'],
+      ['stage', 'Stage', '22 sept. 2026', 'Stage des pirates (U6 à U13)', 'linear-gradient(135deg,#B8862F,#2A1E08)', 'Pour les U6 à U13 (nés entre 2014 et 2021), du 19 au 23 octobre au stade Gaby Vallot, de 9h à 17h.\nArrivée de 9h à 9h30, départ de 16h30 à 17h.\nTarif : 50 € licenciés, 60 € non licenciés.\nRepas à apporter, goûter offert par le club.\nInformations et inscriptions : Franck Casalis, 07 61 60 30 36.', 'stage'],
+      ['jeunes', 'Jeunes', '7 sept. 2026', 'Un week-end chargé pour nos jeunes', 'linear-gradient(135deg,#2F6FB8,#1E9B48)', 'Le week-end des 5 et 6 septembre : stage et tournoi à Camoël pour nos U10 à U15, et un après-midi placé sous le signe du sport, de la solidarité et du partage au profit de LEAF Presqu’île Guérandaise (Leucémie Espoir Atlantique Famille).', 'leaf'],
+      ['groupe', 'Seniors', '23 juil. 2026', 'Seniors A : le groupe de D3 2026-27', 'linear-gradient(135deg,#3A3A40,#0A0A0B)', 'Composition du groupe A de Départemental 3 validée par le District le 23 juillet 2026 : AC St-Brevin, AS La Madeleine, Amicale St-Lyphard, US La Baule / Le Pouliguen, FC Presqu’île Vilaine, FC Côte Sauvage, Union Méan Penhoët, ES Pays Blanc, ES Pornichet, La St-André, FC de Brière et St-Marc Foot.', 'd3'],
+      ['loisir', 'Loisir', '9 juil. 2026', 'Nouvelle section : une équipe loisir !', 'linear-gradient(135deg,#5A5A62,#151517)', 'L’ESPB lance une équipe loisir pour la saison 2026-2027. Renseignements auprès du bureau.', null],
+      ['communique', 'Club', '17 juin 2026', 'Communiqué officiel de l’ESPB', 'linear-gradient(135deg,#3A3A40,#0A0A0B)', 'L’Entente Sportive du Pays Blanc prend acte de la création d’un nouveau club de football sur la commune de Saint-Molf et réaffirme son engagement plein et entier sur la commune.', null],
+      ['educ', 'Club', '29 mai 2026', 'Nouvel éducateur !', 'linear-gradient(135deg,#F2C230,#3A2E08)', 'Nous avons le plaisir d’annoncer l’arrivée de Franck, notre nouvel éducateur U6-U18.', null]
+    ];
+    // Affiches publiées depuis l'Espace club : en ligne dès leur publication
+    const LIVE = window.ESPB_LIVE ? window.ESPB_LIVE() : { posts: [], docs: [] };
+    const fmtD = (t) => { try { return new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' }); } catch (e) { return ''; } };
+    const GRAD = ['linear-gradient(135deg,#F2C230,#1E9B48)', 'linear-gradient(135deg,#2F6FB8,#0E2340)', 'linear-gradient(135deg,#1E9B48,#0B3519)', 'linear-gradient(135deg,#B8862F,#2A1E08)'];
+    LIVE.posts.forEach((p) => { IMG['ec_' + p.id] = B(p.imageId); });
+    const newsDef = LIVE.posts.map((p, i) => ['ec_' + p.id, p.category || 'Club', fmtD(p.createdAt), p.title || '', GRAD[i % GRAD.length], [p.body, p.date ? 'Quand : ' + p.date : '', p.place ? 'Où : ' + p.place : ''].filter(Boolean).join('\n'), 'ec_' + p.id]).concat(newsStatic);
+
+    const open = S.open;
+    const news = newsDef.map((n) => ({ tag: n[1], date: n[2], title: n[3], bg: n[4], body: n[5], img: n[6] ? IMG[n[6]] : '', hasImg: !!n[6], noImg: !n[6], zoom: zoomTo(n[6] ? IMG[n[6]] : null), isOpen: open === n[0], sign: open === n[0] ? '−' : '+', border: open === n[0] ? 'rgba(242,194,48,.6)' : 'rgba(255,255,255,.06)', toggle: () => this.setState({ open: open === n[0] ? null : n[0] }), open: g('actus', { open: n[0] }) }));
+    const gallery = newsDef.filter((n) => n[6]).map((n) => ({ img: IMG[n[6]], title: n[3], date: n[2], zoom: zoomTo(IMG[n[6]]) })).concat([{ img: IMG.lic, title: 'Licences 2026-27', date: 'Saison 2026-2027', zoom: zoomTo(IMG.lic) }]);
+
+    const partners = ['AG Transports', 'Artisan Concept', 'Auto École Cédric', 'Bizeul Maçonnerie', 'Bois Expo', 'Boulangerie Benigué', 'Boulangerie Maleuvre', 'Carrefour Contact', 'Cave d’Escoublac', 'Charcuterie Gautreau', 'Coiffeur Laurent Calavetta', 'Coopérative Maritime', 'Couverture Denaire', 'Denigot Paysage', 'Diagonal', 'Garage AD Expert Piriac Auto', 'Dauce Gérald Plomberie', 'H’Elo Taxi', 'Hôtel du Port', 'Intersport Guérande', 'Intersport Trignac', 'La Cave de Magda', 'LS Habitat Laurent Serenne', 'MABO TP', 'Cadro Menuiserie', 'Hervy Menuiserie', 'Netto Saint-Molf', 'Océane Habitat', 'Orpi La Turballe', 'Orpi Piriac', 'Pompes Funèbres Océane', 'Presqu’île Motoculture 44', 'Salon by Laura', 'SARL Couverture Jouin', 'SCEA Guichet', 'Super U La Turballe', 'Thierry Magré Menuiserie', 'TIB Company Interior', 'Couprie Vincent Menuiserie', 'La Turballe Optique'];
+
+    // Documents publiés depuis l'Espace club : en ligne dès leur ajout
+    const DOCS = LIVE.docs.map((x) => [x.category || 'Autres', x.title || '', x.body || '', B(x.fileId), /pdf/.test(x.contentType || '') ? 'PDF' : 'IMG']);
+    const docCats = []; DOCS.forEach((d) => { if (docCats.indexOf(d[0]) < 0) docCats.push(d[0]); });
+    const docGroups = docCats.map((c) => ({ cat: c, items: DOCS.filter((d) => d[0] === c).map((d) => ({ title: d[1], body: d[2], url: d[3], kind: d[4] })) }));
+    const SEN = (window.ESPB_BUTEURS && window.ESPB_BUTEURS.length) ? window.ESPB_BUTEURS : D.SEN;
+    const SM = D.SM;
+    const matchesOf = (name, list) => list.map((m) => { const n = m[4].split(';').filter((x) => x === name).length; return n ? { label: m[1] + ' · ' + m[2] + ' · ' + m[3], n: n > 1 ? '×' + n : '', k: n } : null; }).filter(Boolean);
+    const streaks = (seq) => { let best = 0, cur = 0; seq.forEach((g) => { cur = g ? cur + 1 : 0; best = Math.max(best, cur); }); return { best, cur }; };
+    const seqSen = (name) => { const teamOf = name; const appearsB = SM.some((m) => m[0] === 'ESPB 2' && m[4].split(';').indexOf(name) >= 0); const tm = appearsB ? 'ESPB 2' : 'ESPB'; return SM.filter((m) => m[0] === tm).map((m) => m[4].split(';').indexOf(name) >= 0); };
+    const fromMatches = (tk, label) => { const c = {}, ms = {}; MD.filter((m) => m[1] === tk && m[11]).forEach((m) => { const per = {}; m[11].split(';').forEach((e) => { const x = e.split('|'); if (x[1] === 'B' && x[2] === 'E') { const n = x[3].toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (a, b, ch) => b + ch.toUpperCase()); c[n] = (c[n] || 0) + 1; per[n] = (per[n] || 0) + 1; } }); Object.keys(per).forEach((n) => { (ms[n] = ms[n] || []).push({ label: m[2].replace('Sam. ', '').replace('Dim. ', '') + ' · ' + m[4] + ' · ' + m[6] + ' ' + m[8] + ' ' + m[7], n: per[n] > 1 ? '×' + per[n] : '', k: per[n] }); }); }); const order = MD.filter((m) => m[1] === tk && m[8]).slice().reverse(); return Object.keys(c).map((n) => [n, c[n], c[n] + (c[n] > 1 ? ' buts' : ' but') + ' en novembre', label, ms[n], order.map((m) => !!m[11] && m[11].split(';').some((e) => { const x = e.split('|'); return x[1] === 'B' && x[2] === 'E' && x[3].toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (a, b, ch) => b + ch.toUpperCase()) === n; }))]).sort((a, b) => b[1] - a[1]); };
+    const BT = {
+      sen: ['Seniors', 'Classement tenu par le club, toutes compétitions (championnats D3 et D4, Coupe de France, Coupe des Pays de la Loire, Coupe et Challenge du District).', SEN],
+      u15: ['U15', 'Buteurs relevés sur les feuilles de match du District.', fromMatches('u15', 'U15')],
+      u18: ['U18', 'Buteurs relevés sur les feuilles de match du District.', fromMatches('u18', 'U18')]
+    };
+    const bk = BT[S.bt] ? S.bt : 'sen';
+    const ranked = (list) => { let last = -1, rk = 0; return list.map((r, k) => { if (r[1] !== last) { rk = k + 1; last = r[1]; } const ms = r[4] || matchesOf(r[0], SM); const known = ms.reduce((a, m) => a + m.k, 0); const miss = r[1] - known; const st = streaks(r[5] || seqSen(r[0])); const isOpen = S.ob === r[0]; return { rank: rk, name: r[0], goals: r[1], detail: r[2], team: r[3], matches: ms, hasMatches: ms.length > 0, missTxt: miss > 0 ? (miss + (miss > 1 ? ' buts' : ' but') + ' sans détail de match publié par le District') : '', hasMiss: miss > 0, fire: st.cur >= 1, cur: st.cur, best: st.best, hasBest: st.best >= 1, bestTxt: 'Record ' + st.best, fireCol: '#FF7A1A', streakTxt: (st.cur >= 1 ? ('Série en cours : ' + st.cur + (st.cur > 1 ? ' matchs de suite' : ' match') + ' avec au moins un but, dont le dernier match. ') : 'Pas de but au dernier match : série remise à 0. ') + 'Meilleure série de la saison : ' + st.best + (st.best > 1 ? ' matchs de suite.' : ' match.'), isOpen, sign: isOpen ? '−' : '+', toggle: () => this.setState({ ob: isOpen ? null : r[0] }), border: isOpen ? 'rgba(242,194,48,.55)' : 'rgba(255,255,255,.06)' }; }); };
+    const podiumOf = (list) => ranked(list).slice(0, 3).map((r, k) => ({ rank: k === 0 ? '01' : k === 1 ? '02' : '03', goals: r.goals, name: r.name, team: r.team, detail: r.detail, h: k === 0 ? '340px' : k === 1 ? '300px' : '270px', bg: k === 0 ? 'linear-gradient(160deg,' + accent + ',#7A5E0E)' : 'linear-gradient(160deg,#1E1E21,#111113)', border: k === 0 ? accent : 'rgba(255,255,255,.08)', rankCol: k === 0 ? '#0A0A0B' : accent, numCol: k === 0 ? '#0A0A0B' : '#F5F5F7', nameCol: k === 0 ? '#0A0A0B' : '#F5F5F7', sub: k === 0 ? 'rgba(10,10,11,.75)' : '#A1A1AA' }));
+    const blist = BT[bk][2]; const bmax = Math.max(1, ...blist.map((r) => r[1]));
+    const bcur = { note: BT[bk][1], podium: podiumOf(blist), rows: ranked(blist).map((r) => Object.assign(r, { w: Math.round(r.goals / bmax * 100) + '%' })) };
+    const btabs = Object.keys(BT).map((k) => ({ label: BT[k][0], go: () => this.setState({ bt: k }), bg: bk === k ? accent : 'transparent', fg: bk === k ? '#0A0A0B' : '#D9D9DE', border: bk === k ? accent : 'rgba(255,255,255,.2)' }));
+    const podiumHome = podiumOf(SEN);
+
+    try {
+      const TN = { a: 'Seniors A', b: 'ESPB 2', u18: 'U18', u15: 'U15', u12: 'U12' }; const wbt = {};
+      MD.forEach((x) => { if (x[9] === 'V') { const n = TN[x[1]] || x[1]; wbt[n] = (wbt[n] || 0) + 1; } });
+      const sc = {}; SEN.slice().sort((p, q) => q[1] - p[1]).slice(0, 6).forEach((s) => { sc[s[0]] = s[1]; });
+      window.ESPB_STATS = { news: newsDef.length, played: MD.filter((x) => x[8]).length, wins: MD.filter((x) => x[9] === 'V').length, upcoming: MD.filter((x) => x[9] === 'U').length, winsByTeam: wbt, scorers: sc };
+    } catch (e) {}
+
+
+    const statOf = (k) => { const rows = (T[k] && T[k][2] ? T[k][2].split(';') : []).map((l) => l.split('|')); const i = rows.findIndex((r) => /PAYS BLANC/.test(r[0]) && (k === 'b' ? / 2$/.test(r[0]) : !/ 2$/.test(r[0]))); const j = i >= 0 ? i : rows.findIndex((r) => /PAYS BLANC/.test(r[0])); return j < 0 ? null : { rank: j + 1, of: rows.length, r: rows[j] }; };
+    const LN = { a: 'Seniors · ', b: 'ESPB 2 · ', u15: 'U15 · ', u18: 'U18 · ', u12: 'U12 · ' };
+    const leadersOf = (ks) => ks.map((k) => { const st = statOf(k); if (!st) return null; const r = st.r; const lvl = (T[k][1] || '').split(' ·')[0].replace('Départemental ', 'D'); const txt = r[1] + ' pts, ' + r[3] + ' victoire' + (+r[3] > 1 ? 's' : '') + ' en ' + r[2] + ' match' + (+r[2] > 1 ? 's' : '') + (+r[5] === 0 && +r[2] > 0 ? ', invaincue' : '') + ', ' + r[6] + ' buts pour ' + r[7] + ' encaissés'; return { team: LN[k] + lvl, rk: st.rank, sup: st.rank === 1 ? 'er' : 'e', txt, go: g('classements', { team: k }) }; }).filter(Boolean);
+    const firsts = leadersOf(['a', 'b', 'u15']).filter((l) => l.rk === 1).length;
+    const leadTitle = firsts === 3 ? 'Trois équipes en tête' : firsts === 2 ? 'Deux équipes en tête' : 'Nos équipes au classement';
+    const nmRow = MD.filter((m) => m[1] === 'a' && m[9] === 'U' && Date.parse(m[13]) > Date.now() - 2 * 3600e3).sort((x, y) => Date.parse(x[13]) - Date.parse(y[13]))[0];
+    const nm = nmRow ? (() => { const v = VEN[nmRow[10]] || ['', '', '']; const dt = new Date(nmRow[13]); const f = (o) => new Intl.DateTimeFormat('fr-FR', Object.assign({ timeZone: 'Europe/Paris' }, o)).format(dt); const day = f({ weekday: 'long', day: 'numeric', month: 'long' }); const sa = statOf('a'); const opp = nmRow[6] === 'ESPB' ? nmRow[7] : nmRow[6]; const rows = T.a && T.a[2] ? T.a[2].split(';').map((l) => l.split('|')[0]) : []; const oi = rows.findIndex((x) => x.toLowerCase().replace(/[^a-z0-9]/g, '') === opp.toLowerCase().replace(/[^a-z0-9]/g, '')); const duel = sa && oi >= 0 && sa.rank <= 2 && oi + 1 <= 2 ? ' · 1er contre 2e' : ''; return { kicker: 'Prochain match · Seniors ' + nmRow[4] + duel, home: nmRow[6], away: nmRow[7], when: day.charAt(0).toUpperCase() + day.slice(1) + ' · ' + nmRow[3] + (v[0] ? ' · ' + v[0] + (v[1] ? ', ' + v[1].split(', ').pop().replace(/^\d{5} /, '') : '') : '') }; })() : null;
+    return {
+      accent, is, nav,
+      menuOpen: S.menu ? 'true' : 'false', menuLabel: S.menu ? 'Fermer le menu' : 'Ouvrir le menu', toggleMenu: () => this.setState({ menu: !S.menu }),
+      toTop: () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} },
+      loading: this.props.showIntro !== false && !S.introDone, pct: S.pct || 0, curtain: S.introOut ? 'curtain .9s cubic-bezier(.7,0,.2,1) forwards' : 'none',
+      letters: 'ESPB · PAYS BLANC'.split('').map((c, k) => ({ c: c === ' ' ? '\u00a0' : c, w: c === ' ' ? '.4em' : '0', d: (0.25 + k * 0.05) + 's' })),
+      coinLayers: Array.from({ length: 10 }, (_, k) => ({ z: (-(k + 1) * 1.5) + 'px', b: (0.55 - k * 0.03).toFixed(2) })),
+      lc1: (S.pct || 0) >= 33 ? '#F2C230' : '#52525B', lc2: (S.pct || 0) >= 66 ? '#8FD6FF' : '#52525B', lc3: (S.pct || 0) >= 99 ? '#7EE2A0' : '#52525B',
+      ls1: (S.pct || 0) >= 33 ? '0 0 14px rgba(242,194,48,.7)' : 'none', ls2: (S.pct || 0) >= 66 ? '0 0 14px rgba(143,214,255,.7)' : 'none', ls3: (S.pct || 0) >= 99 ? '0 0 14px rgba(126,226,160,.7)' : 'none',
+      btabs, bcur, podiumHome, docGroups, noDocs: DOCS.length === 0,
+      goHome: g('home'), goMatchs: g('matchs'), goClassements: g('classements'), goButeurs: g('buteurs'), goEquipes: g('equipes'), goActus: g('actus'), goMedias: g('medias'), goDocuments: g('documents'), goClub: g('club'), goLicences: g('licences'), goPartenaires: g('partenaires'), goBoutique: g('boutique'), goContact: g('contact'),
+      count: [{ v: pad(Math.floor(d / 86400)), l: 'jours' }, { v: pad(Math.floor(d % 86400 / 3600)), l: 'heures' }, { v: pad(Math.floor(d % 3600 / 60)), l: 'min' }, { v: pad(d % 60), l: 'sec' }],
+      leaders: leadersOf(['a', 'b', 'u15']), leadTitle,
+      nm, hasNm: !!nm, nmCount: nm ? [{ v: pad(Math.floor(d / 86400)), l: 'jours' }, { v: pad(Math.floor(d % 86400 / 3600)), l: 'heures' }, { v: pad(Math.floor(d % 3600 / 60)), l: 'min' }, { v: pad(d % 60), l: 'sec' }] : [],
+      nextHome: upcoming.filter((u) => !u.late).slice(0, 4).map((u) => Object.assign({}, u, { vs: u.plateau ? u.home + ' ' + u.away : u.home + ' – ' + u.away, date: u.date, comp: u.plateau ? 'Plateau' : u.comp })),
+      resHome: results.filter((r) => !r.plateau).slice(0, 5),
+      newsHome: news.slice(1, 4),
+      filters, groups,
+      tabs, cur, teams, news, gallery,
+      zoomOn: !!S.zoom, zoomImg: S.zoom || '', closeZoom: () => this.setState({ zoom: null }),
+      zoomLic: zoomTo(IMG.lic), zoomBoutique: zoomTo(IMG.boutique),
+      bureau: ['pres', 'vice', 'tech', 'com', 'app'].map(P),
+      referents: ['r1', 'r2', 'r3', 'r4'].map(P),
+      contacts: ['pres', 'vice', 'tech', 'com', 'r1', 'r2', 'r3', 'r4'].map(P),
+      stades: [
+        { name: 'Stade Gaby Vallot', type: 'La Turballe · Synthétique' },
+        { name: 'Stade Joseph Anceaux', type: 'Piriac-sur-Mer · Pelouse naturelle' },
+        { name: 'Stade René Berthe', type: 'Saint-Molf · Pelouse naturelle' }
+      ],
+      tarifs: [
+        { cat: 'U6 à U13', note: 'École de foot et préformation', price: '115 €' },
+        { cat: 'U14 à U17', note: 'Formation', price: '130 €' },
+        { cat: 'U18 à vétérans', note: 'Seniors, vétérans, loisir', price: '155 €' },
+        { cat: 'Joueur dirigeant', note: '', price: '120 €' },
+        { cat: 'Dirigeant', note: '+ 1 t-shirt inclus', price: '30 €' }
+      ],
+      partners, partnerCount: partners.length, partnersLoop: partners.concat(partners)
+    };
+  }
+}
+// ===== fin des données =====
+const ESPB_PROPS = {"accent": "#F2C230", "dateMatch": "2026-12-06T15:00", "showIntro": true};
+window.ESPB_START(() => { window.ESPB_APP = new Component(ESPB_PROPS); window.ESPB_APP.mount(document.getElementById('app'), document.getElementById('tpl')); });
+</script>
+</body>
+</html>
